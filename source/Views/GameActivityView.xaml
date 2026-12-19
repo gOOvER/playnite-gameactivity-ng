@@ -323,7 +323,7 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn Width="155"
+                                            <GridViewColumn Width="142"
                                                         controlsShared:ListViewColumnOptions.SortMemberPath="GameTitle">
                                                 <GridViewColumnHeader Content="{DynamicResource LOCGameNameTitle}" />
                                                 <GridViewColumn.CellTemplate>
@@ -388,7 +388,7 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn Width="115" x:Name="lvGamesPcName"
+                                            <GridViewColumn Width="128" x:Name="lvGamesPcName"
                                                         controlsShared:ListViewColumnOptions.SortMemberPath="PCName">
                                                 <GridViewColumnHeader Content="{DynamicResource LOCGameActivityPCName}" Name="lvGamesPcNameHeader" />
                                                 <GridViewColumn.CellTemplate>

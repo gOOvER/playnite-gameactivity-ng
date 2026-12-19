@@ -194,7 +194,10 @@ namespace CommonPluginsControls.Controls
             ApplyIconSource(useIcon);
             PART_Icon.Visibility = useIcon ? Visibility.Visible : Visibility.Collapsed;
 
-            PART_IconText.Text = IconText ?? string.Empty;
+            string iconTextVal = IconText ?? string.Empty;
+            PART_IconText.Text = iconTextVal;
+            bool isIconGlyph = iconTextVal.Length == 1 && iconTextVal[0] >= 0xE000;
+            PART_IconText.FontSize = isIconGlyph ? 20 : (FontSize > 0 ? FontSize : 14);
             PART_IconText.Visibility = useIconText ? Visibility.Visible : Visibility.Collapsed;
 
             PART_Text.Text = LabelText ?? string.Empty;
