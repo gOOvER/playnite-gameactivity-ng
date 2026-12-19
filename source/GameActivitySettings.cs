@@ -745,6 +745,83 @@ namespace GameActivity
             {
                 _msiAfterburnerMahmSensorEntries.Add(list[i]);
             }
+
+            if (list.Count == 0 || Settings == null)
+            {
+                return;
+            }
+
+            string FindSensor(params string[] candidates)
+            {
+                for (int c = 0; c < candidates.Length; c++)
+                {
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        if (string.Equals(list[i].SourceName, candidates[c], StringComparison.OrdinalIgnoreCase))
+                        {
+                            return list[i].SourceName;
+                        }
+                    }
+                }
+                return null;
+            }
+
+            bool changed = false;
+            if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorFramerate))
+            {
+                string m = FindSensor("Framerate");
+                if (m != null) { Settings.MsiAfterburnerSensorFramerate = m; changed = true; }
+            }
+            if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorFramerate1PercentLow))
+            {
+                string m = FindSensor("Framerate 1% Low");
+                if (m != null) { Settings.MsiAfterburnerSensorFramerate1PercentLow = m; changed = true; }
+            }
+            if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorFramerate0Point1PercentLow))
+            {
+                string m = FindSensor("Framerate 0.1% Low");
+                if (m != null) { Settings.MsiAfterburnerSensorFramerate0Point1PercentLow = m; changed = true; }
+            }
+            if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorCpuUsage))
+            {
+                string m = FindSensor("CPU usage");
+                if (m != null) { Settings.MsiAfterburnerSensorCpuUsage = m; changed = true; }
+            }
+            if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorCpuTemperature))
+            {
+                string m = FindSensor("CPU temperature");
+                if (m != null) { Settings.MsiAfterburnerSensorCpuTemperature = m; changed = true; }
+            }
+            if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorCpuPower))
+            {
+                string m = FindSensor("CPU power");
+                if (m != null) { Settings.MsiAfterburnerSensorCpuPower = m; changed = true; }
+            }
+            if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorGpuUsage))
+            {
+                string m = FindSensor("GPU usage", "GPU1 usage");
+                if (m != null) { Settings.MsiAfterburnerSensorGpuUsage = m; changed = true; }
+            }
+            if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorGpuTemperature))
+            {
+                string m = FindSensor("GPU temperature", "GPU1 temperature");
+                if (m != null) { Settings.MsiAfterburnerSensorGpuTemperature = m; changed = true; }
+            }
+            if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorGpuPower))
+            {
+                string m = FindSensor("GPU power", "GPU1 power");
+                if (m != null) { Settings.MsiAfterburnerSensorGpuPower = m; changed = true; }
+            }
+            if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorRamUsage))
+            {
+                string m = FindSensor("RAM usage");
+                if (m != null) { Settings.MsiAfterburnerSensorRamUsage = m; changed = true; }
+            }
+
+            if (changed)
+            {
+                OnPropertyChanged(nameof(Settings));
+            }
         }
 
         /// <inheritdoc/>

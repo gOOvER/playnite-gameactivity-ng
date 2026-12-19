@@ -141,7 +141,7 @@ green = faster</sys:String>
     <sys:String x:Key="LOCGameActivityRemoteWebServer">Über Remote-Webserver</sys:String>
     <sys:String x:Key="LOCGameActivityUseMsiAfterburner">MSI Afterburner verwenden</sys:String>
     <sys:String x:Key="LOCGameActivityMsiAbSensorHelp">Pick a row after Refresh (Afterburner running). The list shows the MAHM source name, optional GPU adapter from the MAHM GPU table, localized label when useful, and units. Only the source name is stored; leave empty for the default English name.</sys:String>
-    <sys:String x:Key="LOCGameActivityMsiAbRefreshSensors">Refresh sensor list</sys:String>
+    <sys:String x:Key="LOCGameActivityMsiAbRefreshSensors">Sensorliste aktualisieren</sys:String>
     <sys:String x:Key="LOCGameActivityUseHWiNFOSharedMemory">HWiNFO SharedMemory verwenden</sys:String>
     <sys:String x:Key="LOCGameActivityUseHWiNFOGadget">HWiNFO Gadget Berichterstattung verwenden</sys:String>
     <sys:String x:Key="LOCGameActivityIndex">Index</sys:String>
@@ -203,7 +203,7 @@ Use when several devices share the same Sensor ID (e.g. multiple GPUs). Decimal 
 
     <!-- Misc settings -->
     <sys:String x:Key="LOCGameActivityRecentActivityWeek">Anzahl Wochen welche zur Betrachtung der letzten Aktivitäten herangezogen werden</sys:String>
-    <sys:String x:Key="LOCGameActivityExternalApp">Externe Anwendung</sys:String>
+    <sys:String x:Key="LOCGameActivityExternalApp">Externe App</sys:String>
     <sys:String x:Key="LOCGameActivityBuiltIn">Integriert</sys:String>
 
 
