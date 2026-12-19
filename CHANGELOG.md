@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- **Settings UI, MSI Afterburner Auto-Matching & Complete German Localization**:
+  - Kept all 7 settings tabs cleanly on a single row (`Allgemein | Darstellung | Konfiguration | Log | Ausnahmen | Abweichungen | Debug`), fixed full-width checkbox hover bars, and prevented right-edge clipping of external-app badges.
+  - Added automatic default sensor matching for MSI Afterburner MAHM sensors (including `"Power"` for GPU power, `"GPU1"` fallbacks, and proper `MinHeight="28"` ComboBoxes).
+  - Added `GPU Core`, `GPU Board Power`, `GPU Total`, and Intel Arc (`/gpu-intel/`) fallbacks in `LibreHardwareProvider`.
+  - Translated all remaining English strings in `de_DE.xaml` (Data Mismatch view, Provider Performance charts, Hardware Monitoring provider tooltips, Latency badges, and session trimming).
 - **German Localization, Table Layout & Auto-Selection in `GameActivityView`**:
   - Translated 18 remaining English strings in `de_DE.xaml` (period presets, `Games` → `Spiele`, `Total hours by game/source/genre/tag`, `Last session in period`, `Sessions in period`, `PC-Name`, tooltips).
   - Compacted `lvGames` column widths to prevent horizontal clipping of `PC-Name` and unnecessary horizontal scrollbars, and normalized the `Source` column `FontSize` to `{DynamicResource FontSize}` so text fallbacks (e.g. `RSI`) match row typography.

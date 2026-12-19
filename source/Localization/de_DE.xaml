@@ -48,12 +48,12 @@ Die Differenz Spielzeit wurde verwendet: {1}s.</sys:String>
     <sys:String x:Key="LOCGameActivitiesTitle">Spielaktivität</sys:String>
     <sys:String x:Key="LOCGameActivityViewGamesActivities">Zeige Spielaktivitäten</sys:String>
     <sys:String x:Key="LOCGameActivityViewGameActivity">Zeige Spielaktivität</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderPerfCharts">Provider performance charts</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderPerfChartsTitle">Provider performance (live)</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderPerfChartsHint">When enabled, only the provider actually used for each metric in aggregation is shown (per chart). Otherwise pick providers below. Values refresh every 5 seconds (last 6 minutes shown).</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderPerfChartsNoProviders">No hardware monitoring providers are registered. Enable at least one provider in GameActivity settings.</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderPerfChartsLegend">By provider</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderPerfChartsAggregatorMode">Used values (aggregation)</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderPerfCharts">Provider-Leistungsdiagramme</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderPerfChartsTitle">Provider-Leistung (Live)</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderPerfChartsHint">Wenn aktiviert, wird pro Diagramm nur der tatsächlich für die Aggregation genutzte Provider angezeigt. Andernfalls Provider unten auswählen. Werte aktualisieren alle 5 Sekunden (letzte 6 Minuten).</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderPerfChartsNoProviders">Keine Hardware-Monitoring-Provider registriert. Aktiviere mindestens einen Provider in den GameActivity-Einstellungen.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderPerfChartsLegend">Nach Provider</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderPerfChartsAggregatorMode">Verwendete Werte (Aggregation)</sys:String>
 
 
     <!-- ==================== Gantt View ==================== -->
@@ -62,33 +62,33 @@ Die Differenz Spielzeit wurde verwendet: {1}s.</sys:String>
     <sys:String x:Key="LOCGameActivitySetNumberDay">Anzahl der Tage festlegen</sys:String>
     <sys:String x:Key="LOCGameActivityPeriod">Zeitraum</sys:String>
     <sys:String x:Key="LOCGameActivitySetLastDate">Das letzte Datum festlegen</sys:String>
-    <sys:String x:Key="LOCGameActivityOnlyActiveGames">Only active games in period</sys:String>
-    <sys:String x:Key="LOCGameActivityNoDataForFilters">No game matches the current filters.</sys:String>
+    <sys:String x:Key="LOCGameActivityOnlyActiveGames">Nur aktive Spiele im Zeitraum</sys:String>
+    <sys:String x:Key="LOCGameActivityNoDataForFilters">Kein Spiel entspricht den aktuellen Filtern.</sys:String>
 
     <!-- ==================== GamesDataMismatch view ==================== -->
 
-    <sys:String x:Key="LOCGaDataMismatchSectionGa">GameActivity data</sys:String>
-    <sys:String x:Key="LOCGaDataMismatchSectionPlaynite">Playnite data</sys:String>
-    <sys:String x:Key="LOCGaDataMismatchApplyAllTooltip">Override Playnite data with GameActivity data for all listed games</sys:String>
-    <sys:String x:Key="LOCGaDataMismatchApplyHeader">Apply</sys:String>
-    <sys:String x:Key="LOCGaDataMismatchIgnoreHeader">Ignore</sys:String>
-    <sys:String x:Key="LOCGaDataMismatchIgnoreTooltip">Hide this game from the mismatch list (settings). Does not stop session tracking.</sys:String>
-    <sys:String x:Key="LOCGaDataMismatchEmpty">No data mismatch detected.</sys:String>
-    <sys:String x:Key="LOCGaDataMismatchApplyAllConfirmTitle">Override all – are you sure?</sys:String>
-    <sys:String x:Key="LOCGaDataMismatchApplySingleConfirmTitle">Override this game – are you sure?</sys:String>
+    <sys:String x:Key="LOCGaDataMismatchSectionGa">GameActivity-Daten</sys:String>
+    <sys:String x:Key="LOCGaDataMismatchSectionPlaynite">Playnite-Daten</sys:String>
+    <sys:String x:Key="LOCGaDataMismatchApplyAllTooltip">Playnite-Daten für alle aufgelisteten Spiele mit GameActivity-Daten überschreiben</sys:String>
+    <sys:String x:Key="LOCGaDataMismatchApplyHeader">Übernehmen</sys:String>
+    <sys:String x:Key="LOCGaDataMismatchIgnoreHeader">Ignorieren</sys:String>
+    <sys:String x:Key="LOCGaDataMismatchIgnoreTooltip">Dieses Spiel in der Abweichungsliste ausblenden (Einstellungen). Stoppt nicht das Sitzungstracking.</sys:String>
+    <sys:String x:Key="LOCGaDataMismatchEmpty">Keine Datenabweichungen erkannt.</sys:String>
+    <sys:String x:Key="LOCGaDataMismatchApplyAllConfirmTitle">Alle überschreiben – bist du sicher?</sys:String>
+    <sys:String x:Key="LOCGaDataMismatchApplySingleConfirmTitle">Dieses Spiel überschreiben – bist du sicher?</sys:String>
     <sys:String x:Key="LOCGaDataMismatchDeltaHeader">Δ</sys:String>
 
     <!-- ==================== GameActivityViewSingle — dual playtime ==================== -->
 
-    <sys:String x:Key="LOCGaTotalPlaytimeGa">Total (GameActivity)</sys:String>
-    <sys:String x:Key="LOCGaTotalPlaytimePlaynite">Total (Playnite)</sys:String>
-    <sys:String x:Key="LOCGaPlaytimeMismatchTooltip">Data mismatch — GameActivity: {0} ({1} sessions), Playnite: {2} ({3} plays).</sys:String>
+    <sys:String x:Key="LOCGaTotalPlaytimeGa">Gesamt (GameActivity)</sys:String>
+    <sys:String x:Key="LOCGaTotalPlaytimePlaynite">Gesamt (Playnite)</sys:String>
+    <sys:String x:Key="LOCGaPlaytimeMismatchTooltip">Datenabweichung — GameActivity: {0} ({1} Sitzungen), Playnite: {2} ({3} Starts).</sys:String>
 
 
     <!-- ==================== GameActivityBackup ================ -->
 
     <sys:String x:Key="LOCGaBackupDataInfo">Dateninformationen sichern</sys:String>
-    <sys:String x:Key="LOCGaCurrentGameState">Current game state</sys:String>
+    <sys:String x:Key="LOCGaCurrentGameState">Aktueller Spielstatus</sys:String>
     <sys:String x:Key="LOCGaBackupExist" xml:space="preserve">Es gibt Sicherungsdaten für {0}.
 Wahrscheinlich nach einem Absturz von Playnite.
 Klicken Sie für weitere Informationen.</sys:String>
@@ -119,37 +119,37 @@ Klicken Sie für weitere Informationen.</sys:String>
     <sys:String x:Key="LOCGameActivityEnableLoggingToolTip">Die Leistung von CPU, GPU, RAM und FPS während der Spielsitzung protokollieren.</sys:String>
     <sys:String x:Key="LOCGameActivityTimeInterval">Prüfintervall</sys:String>
     <sys:String x:Key="LOCGameActivityTimeLabel">Minute(n)</sys:String>
-    <sys:String x:Key="LOCGameActivityHardwareMonitoringProvidersSection">Hardware monitoring providers</sys:String>
-    <sys:String x:Key="LOCGameActivityHardwareProvidersLatencyIntro" xml:space="preserve">Coloured pill: typical relative cost of one metrics read
-red = slower
-orange = medium
-green = faster</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencySlow">Slow</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencyMedium">Medium</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencyFast">Fast</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencyTipWmi">WMI is usually the slowest option: several WMI queries per sample.</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencyTipPerformanceCounter">Performance counters are in the middle: short multi-sample averaging.</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencyTipLibreLocal">Local LibreHardware Monitor (HTTP on this PC) is usually fast.</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencyTipLibreRemote">Remote LibreHardware web server: medium cost because of network round-trips.</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencyTipHwinfoShared">HWiNFO shared memory: medium — depends on HWiNFO and how many sensors you read.</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencyTipHwinfoGadget">HWiNFO gadget (registry indices): medium — depends on HWiNFO and index reads.</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencyTipRivaTuner">RivaTuner (RTSS) shared memory is usually very fast.</sys:String>
-    <sys:String x:Key="LOCGameActivityProviderLatencyTipMsiAfterburner">MSI Afterburner MAHM shared memory is usually very fast.</sys:String>
+    <sys:String x:Key="LOCGameActivityHardwareMonitoringProvidersSection">Hardware-Monitoring-Provider</sys:String>
+    <sys:String x:Key="LOCGameActivityHardwareProvidersLatencyIntro" xml:space="preserve">Farbige Markierung: typischer relativer Aufwand pro Abfrage
+Rot = langsamer
+Orange = mittel
+Grün = schneller</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencySlow">Langsam</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyMedium">Mittel</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyFast">Schnell</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipWmi">WMI ist meist die langsamste Option: mehrere WMI-Abfragen pro Sample.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipPerformanceCounter">Performance Counter liegen im Mittelfeld: kurze Mehrfach-Mittelung.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipLibreLocal">Lokaler LibreHardwareMonitor (HTTP auf diesem PC) ist meist schnell.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipLibreRemote">Remote-LibreHardware-Webserver: mittlerer Aufwand durch Netzwerk-Latenz.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipHwinfoShared">HWiNFO Shared Memory: mittel — abhängig von HWiNFO und Anzahl der gelesenen Sensoren.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipHwinfoGadget">HWiNFO Gadget (Registry-Indizes): mittel — abhängig von HWiNFO und Index-Abfragen.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipRivaTuner">RivaTuner (RTSS) Shared Memory ist normalerweise sehr schnell.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipMsiAfterburner">MSI Afterburner MAHM Shared Memory ist normalerweise sehr schnell.</sys:String>
 
     <!-- Hardware monitors -->
-    <sys:String x:Key="LOCGameActivityUsedLibreHardware">Stattdessen LibreHarwareMonitor verwenden</sys:String>
+    <sys:String x:Key="LOCGameActivityUsedLibreHardware">Stattdessen LibreHardwareMonitor verwenden</sys:String>
     <sys:String x:Key="LOCGameActivityRemoteWebServer">Über Remote-Webserver</sys:String>
     <sys:String x:Key="LOCGameActivityUseMsiAfterburner">MSI Afterburner verwenden</sys:String>
-    <sys:String x:Key="LOCGameActivityMsiAbSensorHelp">Pick a row after Refresh (Afterburner running). The list shows the MAHM source name, optional GPU adapter from the MAHM GPU table, localized label when useful, and units. Only the source name is stored; leave empty for the default English name.</sys:String>
+    <sys:String x:Key="LOCGameActivityMsiAbSensorHelp">Wähle nach dem Aktualisieren eine Zeile (Afterburner muss laufen). Die Liste zeigt den MAHM-Quellnamen, optional die GPU aus der MAHM-Tabelle, das lokalisierte Label und die Einheit. Gespeichert wird nur der Quellname; leer lassen für Standard.</sys:String>
     <sys:String x:Key="LOCGameActivityMsiAbRefreshSensors">Sensorliste aktualisieren</sys:String>
     <sys:String x:Key="LOCGameActivityUseHWiNFOSharedMemory">HWiNFO SharedMemory verwenden</sys:String>
     <sys:String x:Key="LOCGameActivityUseHWiNFOGadget">HWiNFO Gadget Berichterstattung verwenden</sys:String>
     <sys:String x:Key="LOCGameActivityIndex">Index</sys:String>
-    <sys:String x:Key="LOCGameActivitySensorsID">Sensoren Id</sys:String>
-    <sys:String x:Key="LOCGameActivityElementID">Elementen Id</sys:String>
-    <sys:String x:Key="LOCGameActivityInstanceID">Instance ID</sys:String>
-    <sys:String x:Key="LOCGameActivityInstanceIDHWiNFOHelp" xml:space="preserve">Optional — HWiNFO sensor instance (dwSensorInst).
-Use when several devices share the same Sensor ID (e.g. multiple GPUs). Decimal or hexadecimal (0x…).</sys:String>
+    <sys:String x:Key="LOCGameActivitySensorsID">Sensoren-ID</sys:String>
+    <sys:String x:Key="LOCGameActivityElementID">Element-ID</sys:String>
+    <sys:String x:Key="LOCGameActivityInstanceID">Instanz-ID</sys:String>
+    <sys:String x:Key="LOCGameActivityInstanceIDHWiNFOHelp" xml:space="preserve">Optional — HWiNFO-Sensorinstanz (dwSensorInst).
+Verwenden, wenn mehrere Geräte dieselbe Sensor-ID teilen (z. B. mehrere GPUs). Dezimal oder hexadezimal (0x…).</sys:String>
 
     <!-- Sensor labels -->
     <sys:String x:Key="LOCGameActivityGpuUsage">GPU Nutzung</sys:String>
@@ -190,7 +190,7 @@ Use when several devices share the same Sensor ID (e.g. multiple GPUs). Decimal 
     <sys:String x:Key="LOCGameActivityIntegrationGraphicLogOptions">Grafikoptionen</sys:String>
     <sys:String x:Key="LOCGameActivityUseControls">Anzeigeoptionen</sys:String>
     <sys:String x:Key="LOCGameActivitySelectChartSeriesToDisplay">Spielauswahl für die Anzeige</sys:String>
-    <sys:String x:Key="LOCGameActivityMoreData">Display more data (temperature and power)</sys:String>
+    <sys:String x:Key="LOCGameActivityMoreData">Weitere Daten anzeigen (Temperatur und Leistung)</sys:String>
 
     <!-- Variators -->
     <sys:String x:Key="LOCGameActivitySetVariatorTime">Zeit Variation einstellen</sys:String>
@@ -292,7 +292,7 @@ Use when several devices share the same Sensor ID (e.g. multiple GPUs). Decimal 
 
     <!-- Group header labels for the two filter bar rows -->
     <sys:String x:Key="LOCGameActivityGroupUsage">Nutzung</sys:String>
-    <sys:String x:Key="LOCGameActivitySaveChartSeries">Save series selection</sys:String>
+    <sys:String x:Key="LOCGameActivitySaveChartSeries">Serienauswahl speichern</sys:String>
     <sys:String x:Key="LOCGameActivityGroupTempPower">Temperatur / Power</sys:String>
     <sys:String x:Key="LOCGameActivityGroupLogSensors">Temperatur / Power / FPS Tiefstände</sys:String>
 
@@ -320,8 +320,8 @@ Use when several devices share the same Sensor ID (e.g. multiple GPUs). Decimal 
     <sys:String x:Key="LOCGaDateEnd">Enddatum</sys:String>
     <sys:String x:Key="LOCGaGameActions">Spielaktionen</sys:String>
     <sys:String x:Key="LOCGaCustomGameActions">Benutzerdefinierte Spielaktionen</sys:String>
-    <sys:String x:Key="LOCGaAdjustLogsWithSession">Trim performance log samples to match the session</sys:String>
-    <sys:String x:Key="LOCGaAdjustLogsWithSessionToolTip">When the session duration is reduced, remove log samples that fall outside the new start–end window. Samples are never added; entries without a timestamp are removed when trimming.</sys:String>
+    <sys:String x:Key="LOCGaAdjustLogsWithSession">Performance-Log-Samples an die Sitzungsdauer anpassen</sys:String>
+    <sys:String x:Key="LOCGaAdjustLogsWithSessionToolTip">Wenn die Sitzungsdauer verkürzt wird, werden Log-Samples außerhalb des neuen Start-Ende-Fensters entfernt. Es werden niemals Samples hinzugefügt; Einträge ohne Zeitstempel werden beim Kürzen entfernt.</sys:String>
 
 
     <!-- ==================== PlayState Integration ==================== -->

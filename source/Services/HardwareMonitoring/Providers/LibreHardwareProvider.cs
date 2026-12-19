@@ -139,18 +139,28 @@ namespace GameActivity.Services.HardwareMonitoring.Providers
 						// Dedicated GPUs first (priority)
 						new SensorPath { HardwareIdContains = "/gpu-nvidia/", ExcludeTextPatterns = new[] { "Intel", "UHD", "Graphics" }, CategoryPath = new[] { "Powers" }, SensorName = "GPU Package", Unit = "W" },
 						new SensorPath { HardwareIdContains = "/gpu-amd/", ExcludeTextPatterns = new[] { "Radeon(TM)", "Graphics", "Vega" }, CategoryPath = new[] { "Powers" }, SensorName = "GPU Package", Unit = "W" },
-						// Integrated GPUs fallback
+						new SensorPath { HardwareIdContains = "/gpu-amd/", ExcludeTextPatterns = new[] { "Radeon(TM)", "Graphics", "Vega" }, CategoryPath = new[] { "Powers" }, SensorName = "GPU Board Power", Unit = "W" },
+						new SensorPath { HardwareIdContains = "/gpu-intel/", ExcludeTextPatterns = new[] { "UHD", "Iris" }, CategoryPath = new[] { "Powers" }, SensorName = "GPU Package", Unit = "W" },
+						// Integrated / fallback GPUs
 						new SensorPath { HardwareIdContains = "/gpu-nvidia/", CategoryPath = new[] { "Powers" }, SensorName = "GPU Package", Unit = "W" },
-						new SensorPath { HardwareIdContains = "/gpu-amd/", CategoryPath = new[] { "Powers" }, SensorName = "GPU Package", Unit = "W" }
+						new SensorPath { HardwareIdContains = "/gpu-amd/", CategoryPath = new[] { "Powers" }, SensorName = "GPU Package", Unit = "W" },
+						new SensorPath { HardwareIdContains = "/gpu-amd/", CategoryPath = new[] { "Powers" }, SensorName = "GPU Total", Unit = "W" },
+						new SensorPath { HardwareIdContains = "/gpu-intel/", CategoryPath = new[] { "Powers" }, SensorName = "GPU Package", Unit = "W" }
 					}
 				},
 				{
 					"GpuUsage", new[]
 					{
+						new SensorPath { HardwareIdContains = "/gpu-nvidia/", ExcludeTextPatterns = new[] { "Intel", "UHD", "Graphics" }, CategoryPath = new[] { "Load" }, SensorName = "GPU Core", Unit = "%" },
 						new SensorPath { HardwareIdContains = "/gpu-nvidia/", ExcludeTextPatterns = new[] { "Intel", "UHD", "Graphics" }, CategoryPath = new[] { "Load" }, SensorName = "D3D 3D", Unit = "%" },
+						new SensorPath { HardwareIdContains = "/gpu-amd/", ExcludeTextPatterns = new[] { "Radeon(TM)", "Graphics", "Vega" }, CategoryPath = new[] { "Load" }, SensorName = "GPU Core", Unit = "%" },
 						new SensorPath { HardwareIdContains = "/gpu-amd/", ExcludeTextPatterns = new[] { "Radeon(TM)", "Graphics", "Vega" }, CategoryPath = new[] { "Load" }, SensorName = "D3D 3D", Unit = "%" },
+						new SensorPath { HardwareIdContains = "/gpu-intel/", ExcludeTextPatterns = new[] { "UHD", "Iris" }, CategoryPath = new[] { "Load" }, SensorName = "D3D 3D", Unit = "%" },
+						new SensorPath { HardwareIdContains = "/gpu-nvidia/", CategoryPath = new[] { "Load" }, SensorName = "GPU Core", Unit = "%" },
 						new SensorPath { HardwareIdContains = "/gpu-nvidia/", CategoryPath = new[] { "Load" }, SensorName = "D3D 3D", Unit = "%" },
-						new SensorPath { HardwareIdContains = "/gpu-amd/", CategoryPath = new[] { "Load" }, SensorName = "D3D 3D", Unit = "%" }
+						new SensorPath { HardwareIdContains = "/gpu-amd/", CategoryPath = new[] { "Load" }, SensorName = "GPU Core", Unit = "%" },
+						new SensorPath { HardwareIdContains = "/gpu-amd/", CategoryPath = new[] { "Load" }, SensorName = "D3D 3D", Unit = "%" },
+						new SensorPath { HardwareIdContains = "/gpu-intel/", CategoryPath = new[] { "Load" }, SensorName = "D3D 3D", Unit = "%" }
 					}
 				},
 				{
@@ -158,8 +168,10 @@ namespace GameActivity.Services.HardwareMonitoring.Providers
 					{
 						new SensorPath { HardwareIdContains = "/gpu-nvidia/", ExcludeTextPatterns = new[] { "Intel", "UHD", "Graphics" }, CategoryPath = new[] { "Temperatures" }, SensorName = "GPU Core", Unit = "°C", AlternateUnit = "°F" },
 						new SensorPath { HardwareIdContains = "/gpu-amd/", ExcludeTextPatterns = new[] { "Radeon(TM)", "Graphics", "Vega" }, CategoryPath = new[] { "Temperatures" }, SensorName = "GPU Core", Unit = "°C", AlternateUnit = "°F" },
+						new SensorPath { HardwareIdContains = "/gpu-intel/", ExcludeTextPatterns = new[] { "UHD", "Iris" }, CategoryPath = new[] { "Temperatures" }, SensorName = "GPU Core", Unit = "°C", AlternateUnit = "°F" },
 						new SensorPath { HardwareIdContains = "/gpu-nvidia/", CategoryPath = new[] { "Temperatures" }, SensorName = "GPU Core", Unit = "°C", AlternateUnit = "°F" },
-						new SensorPath { HardwareIdContains = "/gpu-amd/", CategoryPath = new[] { "Temperatures" }, SensorName = "GPU Core", Unit = "°C", AlternateUnit = "°F" }
+						new SensorPath { HardwareIdContains = "/gpu-amd/", CategoryPath = new[] { "Temperatures" }, SensorName = "GPU Core", Unit = "°C", AlternateUnit = "°F" },
+						new SensorPath { HardwareIdContains = "/gpu-intel/", CategoryPath = new[] { "Temperatures" }, SensorName = "GPU Core", Unit = "°C", AlternateUnit = "°F" }
 					}
 				}
 			};
