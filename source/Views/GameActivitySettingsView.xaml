@@ -22,7 +22,9 @@
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         <convertersshared:IndexConverter x:Key="IndexConverter" />
 
-        <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource CompactCheckBox}" />
+        <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource CompactCheckBox}">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
 
         <Style TargetType="{x:Type Expander}" BasedOn="{StaticResource {x:Type Expander}}">
             <Setter Property="Background" Value="Transparent" />
@@ -31,7 +33,7 @@
     </UserControl.Resources>
 
     <TabControl Margin="16">
-        <TabItem Header="{DynamicResource LOCGameActivity}">
+        <TabItem Header="{DynamicResource LOCGameActivitySettingsGeneral}">
             <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto">
                 <DockPanel Margin="0,20,0,0">
                     <StackPanel DockPanel.Dock="Top">

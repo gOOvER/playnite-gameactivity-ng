@@ -15,10 +15,11 @@ Die Differenz Spielzeit wurde verwendet: {1}s.</sys:String>
     <sys:String x:Key="LOC_GA_LegacyMigrationNotice">GameActivityNG: Die veraltete Version (Lacro59) wurde automatisch deaktiviert. Alle Einstellungen und Daten wurden nahtlos übernommen.</sys:String>
 
     <!-- Exclude tracking (Playnite tag label + game menu + settings) -->
+    <sys:String x:Key="LOCGameActivitySettingsGeneral">Allgemein</sys:String>
     <sys:String x:Key="LOCGameActivityExcludeTrackingTag">Tracking ignorieren</sys:String>
     <sys:String x:Key="LOCGameActivityExcludeTrackingAdd">Von Aktivitätenverfolgung ausschließen</sys:String>
     <sys:String x:Key="LOCGameActivityExcludeTrackingRemove">Aktivitätsverfolgung erlauben</sys:String>
-    <sys:String x:Key="LOCGameActivityExcludeTrackingTab">Ausgenommene Spiele</sys:String>
+    <sys:String x:Key="LOCGameActivityExcludeTrackingTab">Ausnahmen</sys:String>
     <sys:String x:Key="LOCGameActivityExcludeTrackingDescription">Die hier aufgeführten Spiele sind von der GameActivity Sessionverfolgung ausgeschlossen (keine Spielzeit-Session, Sicherung oder Hardware-Logging). Das Playnite Tag &quot;[GA] Ignore Tracking&quot; wird verwendet, so dass man diese Spiele auch in der Bibliothek filtern kann.</sys:String>
     <sys:String x:Key="LOCGameActivityExcludeTrackingAddGame">Spiel hinzufügen</sys:String>
     <sys:String x:Key="LOCGameActivityExcludeTrackingAddDialogTitle">Spiele zur Ausschlussliste hinzufügen</sys:String>
@@ -26,11 +27,11 @@ Die Differenz Spielzeit wurde verwendet: {1}s.</sys:String>
     <sys:String x:Key="LOCGameActivityExcludeTrackingRemoveTooltip">Aus der Ausschlussliste entfernen</sys:String>
 
     <!-- Ignore mismatches (settings list — data consistency screen only) -->
-    <sys:String x:Key="LOCGameActivityIgnoreMismatchTab">Ignored mismatches</sys:String>
-    <sys:String x:Key="LOCGameActivityIgnoreMismatchDescription">Games listed here are hidden from the data consistency / mismatch screen. This does not stop session tracking; use the Excluded games tab for that.</sys:String>
-    <sys:String x:Key="LOCGameActivityIgnoreMismatchAddGame">Add a game</sys:String>
-    <sys:String x:Key="LOCGameActivityIgnoreMismatchAddDialogTitle">Add games to ignored mismatches list</sys:String>
-    <sys:String x:Key="LOCGameActivityIgnoreMismatchRemoveTooltip">Remove from ignored mismatches list</sys:String>
+    <sys:String x:Key="LOCGameActivityIgnoreMismatchTab">Abweichungen</sys:String>
+    <sys:String x:Key="LOCGameActivityIgnoreMismatchDescription">Die hier aufgeführten Spiele werden in der Datenkonsistenz-/Abweichungsansicht ausgeblendet. Das Sitzungstracking läuft weiter; zum Stoppen den Tab „Ausnahmen“ verwenden.</sys:String>
+    <sys:String x:Key="LOCGameActivityIgnoreMismatchAddGame">Spiel hinzufügen</sys:String>
+    <sys:String x:Key="LOCGameActivityIgnoreMismatchAddDialogTitle">Spiele zur Abweichungs-Ignorierliste hinzufügen</sys:String>
+    <sys:String x:Key="LOCGameActivityIgnoreMismatchRemoveTooltip">Aus der Abweichungs-Ignorierliste entfernen</sys:String>
 
 
     <!-- ==================== Notifications ==================== -->
@@ -173,8 +174,8 @@ Use when several devices share the same Sensor ID (e.g. multiple GPUs). Decimal 
     <!-- Playtime -->
     <sys:String x:Key="LOCGameActivityCumulPlaytimeSession">Spielzeit über alle Sitzungen auf dem Diagramm zusammenführen</sys:String>
     <sys:String x:Key="LOCGameActivityCumulPlaytimeStore">Spielzeit über verschiedene Bibliotheken kombinieren</sys:String>
-    <sys:String x:Key="LOCGameActivityHideHiddenGames">Hide Playnite hidden games from stats</sys:String>
-    <sys:String x:Key="LOCGameActivityHideHiddenGamesToolTip">Excludes games marked as Hidden in Playnite from GameActivity lists, charts and totals. Sessions are still recorded; use Exclude from tracking to stop recording.</sys:String>
+    <sys:String x:Key="LOCGameActivityHideHiddenGames">Versteckte Playnite-Spiele in Statistiken ausblenden</sys:String>
+    <sys:String x:Key="LOCGameActivityHideHiddenGamesToolTip">Blendet in Playnite als „Versteckt“ markierte Spiele in GameActivity-Listen, Diagrammen und Gesamtsummen aus. Sitzungen werden weiterhin aufgezeichnet; zum Stoppen den Tab „Ausnahmen“ verwenden.</sys:String>
     <sys:String x:Key="LOCGameActivityIgnoreSession">Kurze Spielsitzungen ignorieren</sys:String>
 
     <!-- Integration / Chart -->

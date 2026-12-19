@@ -15,6 +15,7 @@ Used different play time: {1}s.</sys:String>
     <sys:String x:Key="LOC_GA_LegacyMigrationNotice">GameActivityNG: Legacy version (Lacro59) was automatically disabled. All settings and data were seamlessly preserved.</sys:String>
 
     <!-- Exclude tracking (Playnite tag label + game menu + settings) -->
+    <sys:String x:Key="LOCGameActivitySettingsGeneral">General</sys:String>
     <sys:String x:Key="LOCGameActivityExcludeTrackingTag">Ignore tracking</sys:String>
     <sys:String x:Key="LOCGameActivityExcludeTrackingAdd">Exclude from activity tracking</sys:String>
     <sys:String x:Key="LOCGameActivityExcludeTrackingRemove">Allow activity tracking</sys:String>
