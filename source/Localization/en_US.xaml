@@ -134,6 +134,9 @@ green = faster</sys:String>
     <sys:String x:Key="LOCGameActivityProviderLatencyTipHwinfoGadget">HWiNFO gadget (registry indices): medium — depends on HWiNFO and index reads.</sys:String>
     <sys:String x:Key="LOCGameActivityProviderLatencyTipRivaTuner">RivaTuner (RTSS) shared memory is usually very fast.</sys:String>
     <sys:String x:Key="LOCGameActivityProviderLatencyTipMsiAfterburner">MSI Afterburner MAHM shared memory is usually very fast.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipNvidiaNvml">NVIDIA NVML reads GPU usage, temperature, and power directly from the NVIDIA driver without external apps.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipAida64">AIDA64 shared memory (AIDA64_SensorValues) is usually very fast.</sys:String>
+    <sys:String x:Key="LOCGameActivityNativeDriver">Driver Native</sys:String>
 
     <!-- Hardware monitors -->
     <sys:String x:Key="LOCGameActivityUsedLibreHardware">Used LibreHarwareMonitor instead</sys:String>

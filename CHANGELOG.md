@@ -25,6 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **LibreHardware Locale & Fahrenheit Parsing**: Used `NumberDecimalSeparator` instead of `CurrencyDecimalSeparator` and converted `°F` readings to Celsius in `LibreHardwareProvider.cs`.
 
 ### Added
+- **NVIDIA NVML (`NvidiaNvmlProvider`) & AIDA64 Shared Memory (`Aida64Provider`)**:
+  - Added **NVIDIA NVML (Driver)** hardware monitoring provider reading GPU usage, temperature, and power directly from the NVIDIA driver without third-party apps (native 64-bit `nvml.dll` P/Invoke on 64-bit processes + automatic 64-bit `nvidia-smi.exe` fallback on 32-bit Playnite 10).
+  - Added **AIDA64 (Shared Memory)** hardware monitoring provider reading `AIDA64_SensorValues` XML safely (`DtdProcessing.Prohibit`, XXE-safe) for FPS, CPU/GPU/RAM usage, temperatures, and power.
+  - Integrated both providers into the **Log** settings tab with latency pills, capability badges, tooltips, and German/English localization.
 - **External Hardware Provider Auto-Reconnection**:
   - Providers requiring external companion applications (MSI Afterburner, RivaTuner, HWiNFO, LibreHardwareMonitor) now automatically attempt background reconnection every 30 seconds if the application is started after Playnite.
   - Automatically resets and re-evaluates unavailable external providers when a game session starts (`DataLogging_start`), establishing connection immediately without waiting for the retry interval.

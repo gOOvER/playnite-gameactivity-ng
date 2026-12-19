@@ -75,6 +75,8 @@ namespace GameActivity
                     return MonitoringProviderReadLatencyTier.Medium;
                 case "RivaTuner":
                 case "MsiAfterburner":
+                case "NvidiaNvml":
+                case "Aida64":
                     return MonitoringProviderReadLatencyTier.Fast;
                 default:
                     return MonitoringProviderReadLatencyTier.Fast;
@@ -138,6 +140,12 @@ namespace GameActivity
                 case "MsiAfterburner":
                     return ResourceProvider.GetString("LOCGameActivityProviderLatencyTipMsiAfterburner")
                         ?? "MSI Afterburner MAHM shared memory is typically very fast.";
+                case "NvidiaNvml":
+                    return ResourceProvider.GetString("LOCGameActivityProviderLatencyTipNvidiaNvml")
+                        ?? "NVIDIA NVML reads GPU usage, temperature, and power directly from the NVIDIA driver without external apps.";
+                case "Aida64":
+                    return ResourceProvider.GetString("LOCGameActivityProviderLatencyTipAida64")
+                        ?? "AIDA64 shared memory (AIDA64_SensorValues) is typically very fast.";
                 default:
                     return string.Empty;
             }
@@ -484,6 +492,13 @@ namespace GameActivity
         /// <summary>Registry index for RAM usage (Gadget mode).</summary>
         public long HWiNFO_ram_index { get; set; } = 0;
 
+        // ── NVIDIA NVML & AIDA64 ──────────────────────────────────────────────
+        /// <summary>Poll NVIDIA GPU metrics (usage, temp, power) directly from the NVIDIA driver (NVML / nvidia-smi).</summary>
+        public bool UseNvidiaNvml { get; set; } = false;
+
+        /// <summary>Poll hardware sensors from AIDA64 Extreme shared memory (<c>AIDA64_SensorValues</c>).</summary>
+        public bool UseAida64 { get; set; } = false;
+
         // ── MSI Afterburner ───────────────────────────────────────────────────
         /// <summary>Use MSI Afterburner as a data source (legacy — prefer RivaTuner).</summary>
         public bool UseMsiAfterburner { get; set; } = false;
@@ -637,6 +652,8 @@ namespace GameActivity
         public bool HasAnyMonitoringProviderEnabled =>
             EnableLogging && (
                 UseMsiAfterburner ||
+                UseNvidiaNvml ||
+                UseAida64 ||
                 UseRivaTuner ||
                 UseLibreHardware ||
                 UseHWiNFOSharedMemory ||
@@ -979,6 +996,12 @@ namespace GameActivity
             OnPropertyChanged(nameof(LatencyBadgeMsiAfterburnerBrush));
             OnPropertyChanged(nameof(LatencyBadgeMsiAfterburnerText));
             OnPropertyChanged(nameof(LatencyBadgeMsiAfterburnerToolTip));
+            OnPropertyChanged(nameof(LatencyBadgeNvidiaNvmlBrush));
+            OnPropertyChanged(nameof(LatencyBadgeNvidiaNvmlText));
+            OnPropertyChanged(nameof(LatencyBadgeNvidiaNvmlToolTip));
+            OnPropertyChanged(nameof(LatencyBadgeAida64Brush));
+            OnPropertyChanged(nameof(LatencyBadgeAida64Text));
+            OnPropertyChanged(nameof(LatencyBadgeAida64ToolTip));
             OnPropertyChanged(nameof(LatencyBadgeHWiNFOSharedMemoryBrush));
             OnPropertyChanged(nameof(LatencyBadgeHWiNFOSharedMemoryText));
             OnPropertyChanged(nameof(LatencyBadgeHWiNFOSharedMemoryToolTip));
@@ -1019,6 +1042,24 @@ namespace GameActivity
 
         /// <summary>Explains typical read cost for MSI Afterburner.</summary>
         public string LatencyBadgeMsiAfterburnerToolTip => MonitoringProviderReadLatencyHints.GetToolTip("MsiAfterburner", Settings);
+
+        /// <summary>Background for the NVIDIA NVML read-cost pill.</summary>
+        public Brush LatencyBadgeNvidiaNvmlBrush => GetMonitoringProviderLatencyBrush("NvidiaNvml", Settings);
+
+        /// <summary>Short label for the NVIDIA NVML read-cost pill.</summary>
+        public string LatencyBadgeNvidiaNvmlText => GetMonitoringProviderLatencyLabel("NvidiaNvml", Settings);
+
+        /// <summary>Explains typical read cost for NVIDIA NVML.</summary>
+        public string LatencyBadgeNvidiaNvmlToolTip => MonitoringProviderReadLatencyHints.GetToolTip("NvidiaNvml", Settings);
+
+        /// <summary>Background for the AIDA64 shared memory read-cost pill.</summary>
+        public Brush LatencyBadgeAida64Brush => GetMonitoringProviderLatencyBrush("Aida64", Settings);
+
+        /// <summary>Short label for the AIDA64 shared memory read-cost pill.</summary>
+        public string LatencyBadgeAida64Text => GetMonitoringProviderLatencyLabel("Aida64", Settings);
+
+        /// <summary>Explains typical read cost for AIDA64 shared memory.</summary>
+        public string LatencyBadgeAida64ToolTip => MonitoringProviderReadLatencyHints.GetToolTip("Aida64", Settings);
 
         /// <summary>Background for the HWiNFO shared memory read-cost pill.</summary>
         public Brush LatencyBadgeHWiNFOSharedMemoryBrush => GetMonitoringProviderLatencyBrush("HWiNFOSharedMemory", Settings);

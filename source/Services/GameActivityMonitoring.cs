@@ -122,6 +122,16 @@ namespace GameActivity.Services
 				}, "MsiAfterburner");
             }
 
+            if (PluginDatabase.PluginSettings.UseNvidiaNvml)
+            {
+                TryRegisterProvider(() => new NvidiaNvmlProvider(), "NvidiaNvml");
+            }
+
+            if (PluginDatabase.PluginSettings.UseAida64)
+            {
+                TryRegisterProvider(() => new Aida64Provider(), "Aida64");
+            }
+
             if (PluginDatabase.PluginSettings.UseHWiNFOSharedMemory)
             {
                 TryRegisterProvider(() => new HWiNFOProvider(), "HWiNFO");
