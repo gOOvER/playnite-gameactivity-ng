@@ -69,9 +69,16 @@ namespace GameActivity
                     byte[] buffer = new byte[(int)HWiNFOMemory.dwSizeOfReadingElement];
                     viewStream.Read(buffer, 0, (int)HWiNFOMemory.dwSizeOfReadingElement);
                     GCHandle gcHandle = GCHandle.Alloc(buffer, GCHandleType.Pinned);
-                    _HWiNFO_ELEMENT structure = (_HWiNFO_ELEMENT)Marshal.PtrToStructure(gcHandle.AddrOfPinnedObject(), typeof(_HWiNFO_ELEMENT));
-                    gcHandle.Free();
-                    if ((int)structure.dwSensorIndex < data.Count && structure.dwSensorIndex >= 0)
+                    _HWiNFO_ELEMENT structure;
+                    try
+                    {
+                        structure = (_HWiNFO_ELEMENT)Marshal.PtrToStructure(gcHandle.AddrOfPinnedObject(), typeof(_HWiNFO_ELEMENT));
+                    }
+                    finally
+                    {
+                        gcHandle.Free();
+                    }
+                    if (structure.dwSensorIndex < (uint)data.Count)
                     {
                         data[(int)structure.dwSensorIndex].sensors.Add(structure);
                     }

@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Playtime `ulong` Underflow & `PlayState.txt` Crash**: Added underflow guards on `elapsedSeconds` and `game.Playtime - PlaytimeOnStarted` in `OnGameStopped`, plus bounds/IO guards in `GetPlayStatePausedTimeInfo` so locked or malformed `PlayState.txt` files never drop a play session.
+- **Shutdown Resource Leak**: Called `GameActivityMonitoring.Dispose()` in `OnApplicationStopped` to cleanly release hardware monitoring handles and timers.
+- **HWiNFO `GCHandle` Leak & Bounds Guard**: Wrapped `GCHandle.Free()` in `try/finally` and fixed unsigned `dwSensorIndex` bounds comparison in `HWiNFODumper.cs`.
+- **LibreHardware Locale & Fahrenheit Parsing**: Used `NumberDecimalSeparator` instead of `CurrencyDecimalSeparator` and converted `°F` readings to Celsius in `LibreHardwareProvider.cs`.
+
 ### Added
 - **External Hardware Provider Auto-Reconnection**:
   - Providers requiring external companion applications (MSI Afterburner, RivaTuner, HWiNFO, LibreHardwareMonitor) now automatically attempt background reconnection every 30 seconds if the application is started after Playnite.

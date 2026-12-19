@@ -281,9 +281,11 @@ namespace GameActivity.Services.HardwareMonitoring.Providers
 				return null;
 			}
 
+			bool isFahrenheit = value.IndexOf("°F", StringComparison.OrdinalIgnoreCase) >= 0;
+			string decSep = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
 			string cleaned = value
-				.Replace(".", CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator)
-				.Replace(",", CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator)
+				.Replace(".", decSep)
+				.Replace(",", decSep)
 				.Trim();
 
 			foreach (var suffix in suffixes)
@@ -293,6 +295,10 @@ namespace GameActivity.Services.HardwareMonitoring.Providers
 
 			if (double.TryParse(cleaned, out double result))
 			{
+				if (isFahrenheit)
+				{
+					result = (result - 32.0) * 5.0 / 9.0;
+				}
 				return (int)Math.Round(result, 0);
 			}
 

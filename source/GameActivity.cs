@@ -317,9 +317,13 @@ namespace GameActivity
                     {
                         await Task.Delay(5000);
                         // Temporary workaround for PlayState paused time until Playnite allows to share data among extensions
-                        ulong fallbackElapsedSeconds = PluginDatabase.PluginSettings.SubstPlayStateTime && ExistsPlayStateInfoFile()
-                            ? game.Playtime - runningActivity.PlaytimeOnStarted - GetPlayStatePausedTimeInfo(game)
-                            : game.Playtime - runningActivity.PlaytimeOnStarted;
+                        ulong rawDelta = game.Playtime > runningActivity.PlaytimeOnStarted
+                            ? game.Playtime - runningActivity.PlaytimeOnStarted
+                            : 0;
+                        ulong pausedSeconds = PluginDatabase.PluginSettings.SubstPlayStateTime && ExistsPlayStateInfoFile()
+                            ? GetPlayStatePausedTimeInfo(game)
+                            : 0;
+                        ulong fallbackElapsedSeconds = rawDelta > pausedSeconds ? rawDelta - pausedSeconds : 0;
 
                         DateTime sessionStartUtc = runningActivity.ActivityBackup?.DateSession
                             ?? runningActivity.GameActivitiesLog.GetLastSessionActivity(false).DateSession;
@@ -354,7 +358,8 @@ namespace GameActivity
                     else if (PluginDatabase.PluginSettings.SubstPlayStateTime && ExistsPlayStateInfoFile()) // Temporary workaround for PlayState paused time until Playnite allows to share data among extensions
                     {
                         await Task.Delay(10000); // Necessary since PlayState is executed after GameActivity.
-                        elapsedSeconds -= GetPlayStatePausedTimeInfo(game);
+                        ulong paused = GetPlayStatePausedTimeInfo(game);
+                        elapsedSeconds = elapsedSeconds > paused ? elapsedSeconds - paused : 0;
                     }
 
                     // Infos
@@ -425,18 +430,30 @@ namespace GameActivity
                 return 0;
             }
 
-            // The file is a simple txt, first line is GameId and second line the paused time.
-            string[] PlayStateInfo = File.ReadAllLines(PlayStateFile);
-            string Id = PlayStateInfo[0];
-            ulong PausedSeconds = ulong.TryParse(PlayStateInfo[1], out ulong number) ? number : 0;
+            try
+            {
+                // The file is a simple txt, first line is GameId and second line the paused time.
+                string[] PlayStateInfo = File.ReadAllLines(PlayStateFile);
+                if (PlayStateInfo == null || PlayStateInfo.Length < 2)
+                {
+                    return 0;
+                }
+                string Id = PlayStateInfo[0];
+                ulong PausedSeconds = ulong.TryParse(PlayStateInfo[1], out ulong number) ? number : 0;
 
-            // After retrieving the info restart the file in order to avoid reusing the same txt if PlayState crash / gets uninstalled.
-            string[] Info = { " ", " " };
+                // After retrieving the info restart the file in order to avoid reusing the same txt if PlayState crash / gets uninstalled.
+                string[] Info = { " ", " " };
 
-            File.WriteAllLines(PlayStateFile, Info);
+                File.WriteAllLines(PlayStateFile, Info);
 
-            // Check that the GameId is the same as the paused game. If so, return the paused time. If not, return 0.
-            return game.Id.ToString() == Id ? PausedSeconds : 0;
+                // Check that the GameId is the same as the paused game. If so, return the paused time. If not, return 0.
+                return game.Id.ToString() == Id ? PausedSeconds : 0;
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex, "Failed to read PlayState paused time info; defaulting to 0.");
+                return 0;
+            }
         }
 
         private static bool IsFallbackElapsedSuspicious(ulong fallbackElapsedSeconds, ulong wallClockElapsedSeconds)
@@ -492,7 +509,7 @@ namespace GameActivity
         // Add code to be executed when Playnite is shutting down.
         public override void OnApplicationStopped(OnApplicationStoppedEventArgs args)
         {
-
+            GameActivityMonitoring.Dispose();
         }
         
         #endregion
