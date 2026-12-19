@@ -292,7 +292,7 @@
 
                                 <controlsShared:ListViewExtend x:Name="lvGames" Grid.Row="1"
                                                        Style="{StaticResource {x:Type ListView}}"
-                                                       SelectionChanged="LvGames_SelectionChanged" FontSize="24"
+                                                       SelectionChanged="LvGames_SelectionChanged" FontSize="{DynamicResource FontSize}"
                                                        SortingSortDirection="Descending"
                                                        ItemsSource="{Binding FilteredActivityList}"
                                                        SortingEnable="True" SortingDefaultDataName="TimePlayedInPeriod"
@@ -300,7 +300,7 @@
                                                        VerticalAlignment="Stretch">
                                     <ListView.View>
                                         <GridView>
-                                            <GridViewColumn Width="56"
+                                            <GridViewColumn Width="52"
                                                         controlsShared:ListViewColumnOptions.DisableSorting="True">
                                                 <GridViewColumnHeader Content="{DynamicResource LOCActionsLabel}" />
                                                 <GridViewColumn.CellTemplate>
@@ -312,18 +312,18 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn Width="44" x:Name="lvGamesIcon"
+                                            <GridViewColumn Width="40" x:Name="lvGamesIcon"
                                                         controlsShared:ListViewColumnOptions.DisableSorting="True">
                                                 <GridViewColumnHeader Name="lvGamesIconHeader" Content="{DynamicResource LOCGameIconTitle}" />
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <Image HorizontalAlignment="Center" Height="28" VerticalAlignment="Center" Width="28" 
+                                                        <Image HorizontalAlignment="Center" Height="26" VerticalAlignment="Center" Width="26" 
                                                            Source="{Binding GameIcon, Converter={StaticResource DefaultIconConverter}}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn Width="170"
+                                            <GridViewColumn Width="155"
                                                         controlsShared:ListViewColumnOptions.SortMemberPath="GameTitle">
                                                 <GridViewColumnHeader Content="{DynamicResource LOCGameNameTitle}" />
                                                 <GridViewColumn.CellTemplate>
@@ -342,13 +342,13 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn Width="118"
+                                            <GridViewColumn Width="115"
                                                     DisplayMemberBinding="{Binding TimePlayedInPeriod, Converter={StaticResource PlayTimeToStringConverter}}"
                                                     controlsShared:ListViewColumnOptions.SortMemberPath="TimePlayedInPeriod">
                                                 <GridViewColumnHeader Content="{DynamicResource LOCGameActivityTimePlayedInPeriod}" />
                                             </GridViewColumn>
 
-                                            <GridViewColumn Width="120"
+                                            <GridViewColumn Width="100"
                                                     controlsShared:ListViewColumnOptions.SortMemberPath="GameLastActivity">
                                                 <GridViewColumnHeader Content="{DynamicResource LOCGameActivityLvGamesLastActivityInPeriod}" />
                                                 <GridViewColumn.CellTemplate>
@@ -360,7 +360,7 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn Width="90"
+                                            <GridViewColumn Width="82"
                                                         controlsShared:ListViewColumnOptions.SortMemberPath="GameElapsedSeconds">
                                                 <GridViewColumnHeader Content="{DynamicResource LOCGameActivityLvGamesElapsedSeconds}" />
                                                 <GridViewColumn.CellTemplate>
@@ -372,7 +372,7 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn Width="64" x:Name="lvGamesSource"
+                                            <GridViewColumn Width="56" x:Name="lvGamesSource"
                                                         controlsShared:ListViewColumnOptions.SortMemberPath="GameSourceName">
                                                 <GridViewColumnHeader Content="{DynamicResource LOCSourceLabel}" Name="lvGamesSourceHeader" />
                                                 <GridViewColumn.CellTemplate>
@@ -388,7 +388,7 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn Width="110" x:Name="lvGamesPcName"
+                                            <GridViewColumn Width="115" x:Name="lvGamesPcName"
                                                         controlsShared:ListViewColumnOptions.SortMemberPath="PCName">
                                                 <GridViewColumnHeader Content="{DynamicResource LOCGameActivityPCName}" Name="lvGamesPcNameHeader" />
                                                 <GridViewColumn.CellTemplate>

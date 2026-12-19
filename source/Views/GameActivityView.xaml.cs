@@ -535,6 +535,11 @@ namespace GameActivity.Views
                             }
                         }
 
+                        if (lvGames?.SelectedItem == null && lvGames?.Items != null && lvGames.Items.Count > 0)
+                        {
+                            lvGames.SelectedIndex = 0;
+                        }
+
                         if (lvGames?.SelectedItem != null)
                         {
                             lvGames.ScrollIntoView(lvGames.SelectedItem);
@@ -579,6 +584,11 @@ namespace GameActivity.Views
                             PART_DataTop.Visibility = Visibility.Visible;
                         }
                         lvGames?.Sorting();
+                        if (lvGames?.SelectedItem == null && lvGames?.Items != null && lvGames.Items.Count > 0)
+                        {
+                            lvGames.SelectedIndex = 0;
+                        }
+
                         if (lvGames?.SelectedItem != null)
                         {
                             lvGames.ScrollIntoView(lvGames.SelectedItem);
@@ -2064,14 +2074,9 @@ namespace GameActivity.Views
                 ViewModel.ActivityListByGame = ActivityListByGame;
                 Filter(false);
 
-                if (keepGameId == null || keepGameId == Guid.Empty)
-                {
-                    return;
-                }
-
                 ListActivities matched = null;
                 List<ListActivities> filtered = ViewModel.FilteredActivityList;
-                if (filtered != null)
+                if (filtered != null && keepGameId != null && keepGameId != Guid.Empty)
                 {
                     for (int i = 0; i < filtered.Count; i++)
                     {

@@ -243,7 +243,7 @@ Use when several devices share the same Sensor ID (e.g. multiple GPUs). Decimal 
     <sys:String x:Key="LOCGameActivityAggregateGames">Spiele</sys:String>
     <sys:String x:Key="LOCGameActivityChartOthers">Sonstige</sys:String>
     <sys:String x:Key="LOCGameActivityPeriodSessions">Sitzungen im Zeitraum</sys:String>
-    <sys:String x:Key="LOCGameActivityLvGamesLastActivityInPeriod">Letzte Sitzung (Zeitraum)</sys:String>
+    <sys:String x:Key="LOCGameActivityLvGamesLastActivityInPeriod">Letzte Sitzung</sys:String>
     <sys:String x:Key="LOCGameActivityTotalHoursByGames">Gesamtspielzeit nach Spiel</sys:String>
     <sys:String x:Key="LOCGameActivityTotalHoursBySources">Gesamtspielzeit nach Quelle</sys:String>
     <sys:String x:Key="LOCGameActivityTotalHoursByGenres">Gesamtspielzeit nach Genre</sys:String>
