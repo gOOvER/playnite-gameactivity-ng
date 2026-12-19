@@ -809,7 +809,7 @@ namespace GameActivity
             }
             if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorGpuPower))
             {
-                string m = FindSensor("GPU power", "GPU1 power");
+                string m = FindSensor("Power", "GPU power", "GPU1 power");
                 if (m != null) { Settings.MsiAfterburnerSensorGpuPower = m; changed = true; }
             }
             if (string.IsNullOrWhiteSpace(Settings.MsiAfterburnerSensorRamUsage))
