@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [1.1.0] - 2026-12-19
+
 ### Fixed
 - **Settings UI, MSI Afterburner Auto-Matching & Complete German Localization**:
   - Kept all 7 settings tabs cleanly on a single row (`Allgemein | Darstellung | Konfiguration | Log | Ausnahmen | Abweichungen | Debug`), fixed full-width checkbox hover bars, and prevented right-edge clipping of external-app badges.
