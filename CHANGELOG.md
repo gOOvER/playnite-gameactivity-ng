@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- **German Localization, Table Layout & Auto-Selection in `GameActivityView`**:
+  - Translated 18 remaining English strings in `de_DE.xaml` (period presets, `Games` → `Spiele`, `Total hours by game/source/genre/tag`, `Last session in period`, `Sessions in period`, `PC-Name`, tooltips).
+  - Compacted `lvGames` column widths to prevent horizontal clipping of `PC-Name` and unnecessary horizontal scrollbars, and normalized the `Source` column `FontSize` to `{DynamicResource FontSize}` so text fallbacks (e.g. `RSI`) match row typography.
+  - Auto-selected the first game in `lvGames` when opening the view with no prior selection so the period sessions table and right-hand activity charts populate immediately.
 - **Playtime `ulong` Underflow & `PlayState.txt` Crash**: Added underflow guards on `elapsedSeconds` and `game.Playtime - PlaytimeOnStarted` in `OnGameStopped`, plus bounds/IO guards in `GetPlayStatePausedTimeInfo` so locked or malformed `PlayState.txt` files never drop a play session.
 - **Shutdown Resource Leak**: Called `GameActivityMonitoring.Dispose()` in `OnApplicationStopped` to cleanly release hardware monitoring handles and timers.
 - **HWiNFO `GCHandle` Leak & Bounds Guard**: Wrapped `GCHandle.Free()` in `try/finally` and fixed unsigned `dwSensorIndex` bounds comparison in `HWiNFODumper.cs`.

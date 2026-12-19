@@ -2088,6 +2088,11 @@ namespace GameActivity.Views
                     lvGames.SelectedItem = matched;
                     lvGames.ScrollIntoView(matched);
                 }
+                else if (filtered != null && filtered.Count > 0)
+                {
+                    lvGames.SelectedItem = filtered[0];
+                    lvGames.ScrollIntoView(filtered[0]);
+                }
                 else
                 {
                     GameIDCurrent = null;
