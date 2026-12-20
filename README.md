@@ -2,8 +2,8 @@
 
 # GameActivityNG
 
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/gOOvER/playnite-gameactivity-ng?style=flat-square)](https://github.com/gOOvER/playnite-gameactivity-ng/releases)
-[![Website](https://img.shields.io/badge/playnite.goover.dev-Showcase%20%26%20Downloads-ea8024?style=flat-square&logo=googlechrome&logoColor=white)](https://playnite.goover.dev)
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/gOOvER/playnite-gameactivity-ng?style=flat-square)](https://github.com/NiteForge/GameActivity/releases)
+[![Website](https://img.shields.io/badge/niteforge.dev-Showcase%20%26%20Downloads-ea8024?style=flat-square&logo=googlechrome&logoColor=white)](https://niteforge.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-F16061?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/goover)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://dsc.gg/goover)
@@ -12,8 +12,8 @@
 >
 > Originally created as [GameActivity](https://github.com/Lacro59/playnite-gameactivity-plugin) by Lacro59, now modernized, secured, and actively maintained as **GameActivityNG** by [gOOvER](https://github.com/gOOvER).
 
-🌐 **Official Showcase & Direct Downloads**: [https://playnite.goover.dev/](https://playnite.goover.dev/)  
-[GitHub Repository](https://github.com/gOOvER/playnite-gameactivity-ng) | [Issue Tracker](https://github.com/gOOvER/playnite-gameactivity-ng/issues) | [Discord](https://dsc.gg/goover)
+🌐 **Official Showcase & Direct Downloads**: [https://niteforge.dev/](https://niteforge.dev/)  
+[GitHub Repository](https://github.com/NiteForge/GameActivity) | [Issue Tracker](https://github.com/NiteForge/GameActivity/issues) | [Discord](https://dsc.gg/goover)
 
 ---
 
@@ -96,7 +96,7 @@ If you already had `playnite-gameactivity-plugin` (by Lacro59) installed:
 - The legacy plugin will be automatically disabled to prevent conflicts.
 
 ### Manual Installation (`.pext`)
-1. Download the latest `goover_GameActivityNG_Plugin_*.pext` package from [Releases](https://github.com/gOOvER/playnite-gameactivity-ng/releases).
+1. Download the latest `goover_GameActivityNG_Plugin_*.pext` package from [Releases](https://github.com/NiteForge/GameActivity/releases).
 2. In Playnite, navigate to **Main Menu (top left) > Add-ons > Install from file...**
 3. Select the downloaded `.pext` file.
 4. Restart Playnite when prompted.
@@ -105,9 +105,9 @@ If you already had `playnite-gameactivity-plugin` (by Lacro59) installed:
 
 ## 🤝 Contributing & Feedback
 
-- **Bug reports**: [Open an issue](https://github.com/gOOvER/playnite-gameactivity-ng/issues/new)
-- **Feature requests**: [Submit a suggestion](https://github.com/gOOvER/playnite-gameactivity-ng/issues/new)
-- **Pull requests**: [Submit a PR](https://github.com/gOOvER/playnite-gameactivity-ng/pulls)
+- **Bug reports**: [Open an issue](https://github.com/NiteForge/GameActivity/issues/new)
+- **Feature requests**: [Submit a suggestion](https://github.com/NiteForge/GameActivity/issues/new)
+- **Pull requests**: [Submit a PR](https://github.com/NiteForge/GameActivity/pulls)
 
 ---
 

@@ -1,5 +1,5 @@
 Id: goover_GameActivityNG_Plugin
-Name: GameActivityNG
+Name: GameActivity Reforged
 Author: gOOvER
 Version: 1.1.0
 Module: GameActivity.dll
@@ -7,10 +7,10 @@ Type: GenericPlugin
 Icon: icon.png
 Links:
   - Name: Website
-    Url: https://playnite.goover.dev
+    Url: https://niteforge.dev
   - Name: GitHub
-    Url: https://github.com/gOOvER/playnite-gameactivity-ng
+    Url: https://github.com/NiteForge/GameActivity
   - Name: Issues
-    Url: https://github.com/gOOvER/playnite-gameactivity-ng/issues
+    Url: https://github.com/NiteForge/GameActivity/issues
   - Name: Ko-fi
     Url: https://ko-fi.com/goover
