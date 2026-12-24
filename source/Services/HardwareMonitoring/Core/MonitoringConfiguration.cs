@@ -1,4 +1,4 @@
-﻿using GameActivity.Services.HardwareMonitoring.Models;
+using GameActivity.Services.HardwareMonitoring.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,16 +33,16 @@ namespace GameActivity.Services.HardwareMonitoring.Core
 		{
 			MetricPriorities = new Dictionary<MetricType, List<string>>
 			{
-				{ MetricType.FPS, new List<string> { "RivaTuner", "HWiNFO", "HWiNFOGadget", "MsiAfterburner" } },
-				{ MetricType.CpuUsage, new List<string> { "HWiNFO", "MsiAfterburner", "LibreHardware", "WMI", "PerformanceCounter" } },
-				{ MetricType.CpuTemperature, new List<string> { "HWiNFO", "HWiNFOGadget", "MsiAfterburner", "LibreHardware" } },
-				{ MetricType.CpuPower, new List<string> { "HWiNFO", "HWiNFOGadget", "MsiAfterburner", "LibreHardware" } },
-				{ MetricType.GpuUsage, new List<string> { "HWiNFO", "HWiNFOGadget", "MsiAfterburner", "LibreHardware", "WMI", "PerformanceCounter" } },
-				{ MetricType.GpuTemperature, new List<string> { "HWiNFO", "HWiNFOGadget", "MsiAfterburner", "LibreHardware" } },
-				{ MetricType.GpuPower, new List<string> { "HWiNFO", "HWiNFOGadget", "MsiAfterburner", "LibreHardware" } },
-				{ MetricType.RamUsage, new List<string> { "LibreHardware", "MsiAfterburner", "WMI", "PerformanceCounter" } },
-				{ MetricType.Framerate1PercentLow, new List<string> { "MsiAfterburner" } },
-				{ MetricType.Framerate0Point1PercentLow, new List<string> { "MsiAfterburner" } }
+				{ MetricType.FPS, new List<string> { "NiteMetrics", "RivaTuner", "HWiNFO", "HWiNFOGadget", "MsiAfterburner" } },
+				{ MetricType.CpuUsage, new List<string> { "NiteMetrics", "HWiNFO", "MsiAfterburner", "LibreHardware", "WMI", "PerformanceCounter" } },
+				{ MetricType.CpuTemperature, new List<string> { "NiteMetrics", "HWiNFO", "HWiNFOGadget", "MsiAfterburner", "LibreHardware" } },
+				{ MetricType.CpuPower, new List<string> { "NiteMetrics", "HWiNFO", "HWiNFOGadget", "MsiAfterburner", "LibreHardware" } },
+				{ MetricType.GpuUsage, new List<string> { "NiteMetrics", "HWiNFO", "HWiNFOGadget", "MsiAfterburner", "LibreHardware", "WMI", "PerformanceCounter" } },
+				{ MetricType.GpuTemperature, new List<string> { "NiteMetrics", "HWiNFO", "HWiNFOGadget", "MsiAfterburner", "LibreHardware" } },
+				{ MetricType.GpuPower, new List<string> { "NiteMetrics", "HWiNFO", "HWiNFOGadget", "MsiAfterburner", "LibreHardware" } },
+				{ MetricType.RamUsage, new List<string> { "NiteMetrics", "LibreHardware", "MsiAfterburner", "WMI", "PerformanceCounter" } },
+				{ MetricType.Framerate1PercentLow, new List<string> { "NiteMetrics", "MsiAfterburner" } },
+				{ MetricType.Framerate0Point1PercentLow, new List<string> { "NiteMetrics", "MsiAfterburner" } }
 			};
 		}
 	}

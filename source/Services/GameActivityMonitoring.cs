@@ -104,6 +104,11 @@ namespace GameActivity.Services
         /// </summary>
         private void RegisterProviders()
         {
+            if (PluginDatabase.PluginSettings.UseNiteMetrics)
+            {
+                TryRegisterProvider(() => new NiteMetricsProvider(), "NiteMetrics");
+            }
+
             if (PluginDatabase.PluginSettings.UseRivaTuner)
             {
                 TryRegisterProvider(() => new RivaTunerProvider(), "RivaTuner");

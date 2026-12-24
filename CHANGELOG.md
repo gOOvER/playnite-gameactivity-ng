@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **NiteMetrics Provider (`NiteMetricsProvider`)**:
+  - Added native zero-copy Shared Memory provider (`NiteMetricsSharedMemory_v1`) for [NiteMetrics](https://github.com/NiteForge/NiteMetrics) supplying anti-cheat-safe ETW FPS (including **1% Low** and **0.1% Low**), CPU/GPU usage, temperature, power, and RAM usage.
+  - Added **NiteMetrics** as top priority in `MonitoringConfiguration` and integrated it into the **Log** settings tab with capability badges and English/German localization.
+
 ---
 
 ## [1.1.0] - 2026-12-19

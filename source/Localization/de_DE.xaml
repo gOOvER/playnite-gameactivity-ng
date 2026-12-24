@@ -137,6 +137,7 @@ Grün = schneller</sys:String>
     <sys:String x:Key="LOCGameActivityProviderLatencyTipMsiAfterburner">MSI Afterburner MAHM Shared Memory ist normalerweise sehr schnell.</sys:String>
     <sys:String x:Key="LOCGameActivityProviderLatencyTipNvidiaNvml">NVIDIA NVML liest GPU-Auslastung, Temperatur und Leistung direkt vom NVIDIA-Treiber – ohne externe App.</sys:String>
     <sys:String x:Key="LOCGameActivityProviderLatencyTipAida64">AIDA64 Shared Memory (AIDA64_SensorValues) ist normalerweise sehr schnell.</sys:String>
+    <sys:String x:Key="LOCGameActivityProviderLatencyTipNiteMetrics">NiteMetrics Shared Memory (NiteMetricsSharedMemory_v1): extrem schnelle Zero-Copy-Hardware- &amp; Anti-Cheat-sichere ETW-FPS-Telemetrie.</sys:String>
     <sys:String x:Key="LOCGameActivityNativeDriver">Treiber-Nativ</sys:String>
 
     <!-- Hardware monitors -->

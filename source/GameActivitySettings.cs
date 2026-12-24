@@ -371,6 +371,10 @@ namespace GameActivity
 
         #region Hardware Monitoring — Providers
 
+        // ── NiteMetrics (Anti-Cheat-Safe ETW FPS + Hardware Shared Memory) ────
+        /// <summary>Use NiteMetrics shared memory for anti-cheat-safe ETW FPS (incl. 1% / 0.1% Lows) and CPU/GPU/RAM telemetry.</summary>
+        public bool UseNiteMetrics { get; set; } = false;
+
         // ── RivaTuner Statistics Server ───────────────────────────────────────
         /// <summary>Use RTSS as the FPS data source.</summary>
         public bool UseRivaTuner { get; set; } = false;
@@ -651,6 +655,7 @@ namespace GameActivity
         [DontSerialize]
         public bool HasAnyMonitoringProviderEnabled =>
             EnableLogging && (
+                UseNiteMetrics ||
                 UseMsiAfterburner ||
                 UseNvidiaNvml ||
                 UseAida64 ||

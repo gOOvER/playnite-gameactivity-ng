@@ -21,7 +21,7 @@
 
 - **Advanced activity tracking**: records session date and elapsed time per game, then aggregates trends by day, week, month, source, and genre.
 - **Per-game performance insights**: displays average metrics and session-level details such as FPS, CPU/GPU usage, RAM usage, temperatures, and power.
-- **Hardware monitoring providers**: supports Windows Performance Counters, WMI, LibreHardware, HWiNFO, MSI Afterburner, and RivaTuner with automatic background reconnection and suppressed false-positive startup error notifications.
+- **Hardware monitoring providers**: supports [NiteMetrics](https://github.com/NiteForge/NiteMetrics) (anti-cheat-safe ETW FPS + 1%/0.1% Lows & hardware shared memory), Windows Performance Counters, WMI, LibreHardware, HWiNFO, MSI Afterburner, and RivaTuner with automatic background reconnection and suppressed false-positive startup error notifications.
 - **QuickSearch integration**: lets you search games by activity data using FPS, session duration, or date queries.
 - **Built-in data tools**: includes CSV export, data mismatch checks, isolated-data detection, transfer tools, and database maintenance actions.
 - **Theme integration points**: exposes controls for custom themes in game details, list views, and dedicated activity views.
