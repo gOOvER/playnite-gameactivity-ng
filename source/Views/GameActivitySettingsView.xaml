@@ -518,53 +518,57 @@
                             <StackPanel DockPanel.Dock="Top">
                                 <!-- NiteMetrics Provider -->
                                 <Border Style="{DynamicResource CardBorder}">
-                                    <DockPanel Margin="10,8">
-                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
-                                            <Border Background="#27ae60" CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                    ToolTip="{DynamicResource LOCGameActivityProviderLatencyTipNiteMetrics}">
-                                                <TextBlock Text="{DynamicResource LOCGameActivityProviderLatencyFast}" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                            </Border>
-                                            <Border Background="#16a085" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                <TextBlock Text="FPS" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                            </Border>
-                                            <Border Background="#1abc9c" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                <TextBlock Text="1% LOW" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                            </Border>
-                                            <Border Background="#e74c3c" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                <TextBlock Text="CPU" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                            </Border>
-                                            <Border Background="#3498db" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                <TextBlock Text="GPU" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                            </Border>
-                                            <Border Background="#9b59b6" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                <TextBlock Text="RAM" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                            </Border>
-                                            <Border Background="#f39c12" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                <TextBlock Text="TEMP" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                            </Border>
-                                            <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                            </Border>
-                                            <TextBlock Foreground="#3498db" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
-                                                <Run Text="ℹ " />
-                                                <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
-                                            </TextBlock>
-                                        </StackPanel>
+                                    <Expander AttachedProperties:ExpanderAttachedProperties.HideExpanderArrow="True">
+                                        <Expander.Header>
+                                            <DockPanel>
+                                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                                    <Border Background="#27ae60" CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                            ToolTip="{DynamicResource LOCGameActivityProviderLatencyTipNiteMetrics}">
+                                                        <TextBlock Text="{DynamicResource LOCGameActivityProviderLatencyFast}" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#27ae60" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="FPS" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#16a085" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="LOW" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#e74c3c" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="CPU" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#3498db" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="GPU" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#9b59b6" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="RAM" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#f39c12" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="TEMP" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <TextBlock Foreground="#3498db" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                        <Run Text="ℹ " />
+                                                        <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
+                                                    </TextBlock>
+                                                </StackPanel>
 
-                                        <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Settings.UseNiteMetrics}"
-                                                  Name="cb_NiteMetrics"
-                                                  Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}"
-                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
-                                                  VerticalAlignment="Center" Margin="0,0,15,0">
-                                            <TextBlock FontWeight="Bold" FontSize="13">
-                                                <Hyperlink NavigateUri="https://github.com/NiteForge/NiteMetrics"
-                                                           Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
-                                                           CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
-                                                    <Run Text="NiteMetrics" />
-                                                </Hyperlink>
-                                            </TextBlock>
-                                        </CheckBox>
-                                    </DockPanel>
+                                                <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Settings.UseNiteMetrics}"
+                                                          Name="cb_NiteMetrics"
+                                                          Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}"
+                                                          CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                                          VerticalAlignment="Center" Margin="0,0,15,0">
+                                                    <TextBlock FontWeight="Bold" FontSize="13">
+                                                        <Hyperlink NavigateUri="https://github.com/NiteForge/NiteMetrics"
+                                                                   Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
+                                                                   CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
+                                                            <Run Text="NiteMetrics" />
+                                                        </Hyperlink>
+                                                    </TextBlock>
+                                                </CheckBox>
+                                            </DockPanel>
+                                        </Expander.Header>
+                                    </Expander>
                                 </Border>
 
                                 <!-- LibreHardwareMonitor Provider -->
