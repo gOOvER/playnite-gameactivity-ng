@@ -73,6 +73,7 @@ namespace GameActivity
                 case "HWiNFOSharedMemory":
                 case "HWiNFOGadget":
                     return MonitoringProviderReadLatencyTier.Medium;
+                case "NiteMetrics":
                 case "RivaTuner":
                 case "MsiAfterburner":
                 case "NvidiaNvml":
@@ -143,6 +144,9 @@ namespace GameActivity
                 case "NvidiaNvml":
                     return ResourceProvider.GetString("LOCGameActivityProviderLatencyTipNvidiaNvml")
                         ?? "NVIDIA NVML reads GPU usage, temperature, and power directly from the NVIDIA driver without external apps.";
+                case "NiteMetrics":
+                    return ResourceProvider.GetString("LOCGameActivityProviderLatencyTipNiteMetrics")
+                        ?? "NiteMetrics shared memory is lock-free, anti-cheat-safe, and very fast.";
                 case "Aida64":
                     return ResourceProvider.GetString("LOCGameActivityProviderLatencyTipAida64")
                         ?? "AIDA64 shared memory (AIDA64_SensorValues) is typically very fast.";
@@ -355,12 +359,6 @@ namespace GameActivity
         /// <summary>How often metrics are sampled, in minutes.</summary>
         public int TimeIntervalLogging { get; set; } = 5;
 
-        /// <summary>
-        /// Provider selection strategy.
-        /// <c>0</c> = Automatic (try all in order); <c>1</c> = Manual (use only the explicitly enabled provider).
-        /// </summary>
-        public int MonitoringMode { get; set; } = 0;
-
         /// <summary>How many consecutive read failures trigger a fall-back to the next provider.</summary>
         public int MaxFailuresBeforeFallback { get; set; } = 5;
 
@@ -504,7 +502,7 @@ namespace GameActivity
         public bool UseAida64 { get; set; } = false;
 
         // ── MSI Afterburner ───────────────────────────────────────────────────
-        /// <summary>Use MSI Afterburner as a data source (legacy — prefer RivaTuner).</summary>
+        /// <summary>Use MSI Afterburner MAHM shared memory as a data source.</summary>
         public bool UseMsiAfterburner { get; set; } = false;
 
         /// <summary>MAHM <c>szSrcName</c> for FPS. Empty = default <c>Framerate</c>.</summary>
@@ -533,10 +531,10 @@ namespace GameActivity
 
         // ── Built-in Windows providers ────────────────────────────────────────
         /// <summary>Use Windows Management Instrumentation for hardware data.</summary>
-        public bool UseWMI { get; set; } = true;
+        public bool UseWMI { get; set; } = false;
 
         /// <summary>Use Windows Performance Counters for hardware data.</summary>
-        public bool UsePerformanceCounter { get; set; } = true;
+        public bool UsePerformanceCounter { get; set; } = false;
 
         #endregion
 
@@ -907,7 +905,7 @@ namespace GameActivity
                 if (!Settings.HasAnyMonitoringProviderEnabled)
                 {
                     errors.Add("Hardware monitoring is enabled but no provider is configured. " +
-                               "Enable at least one (RivaTuner, LibreHardware, HWiNFO).");
+                               "Enable at least one provider (e.g. NiteMetrics, MSI Afterburner, HWiNFO, NVIDIA NVML).");
                 }
                 if (Settings.TimeIntervalLogging < 1)
                 {
@@ -992,6 +990,9 @@ namespace GameActivity
 
         private void NotifyMonitoringProviderLatencyPillProperties()
         {
+            OnPropertyChanged(nameof(LatencyBadgeNiteMetricsBrush));
+            OnPropertyChanged(nameof(LatencyBadgeNiteMetricsText));
+            OnPropertyChanged(nameof(LatencyBadgeNiteMetricsToolTip));
             OnPropertyChanged(nameof(LatencyBadgeLibreHardwareBrush));
             OnPropertyChanged(nameof(LatencyBadgeLibreHardwareText));
             OnPropertyChanged(nameof(LatencyBadgeLibreHardwareToolTip));
@@ -1020,6 +1021,15 @@ namespace GameActivity
             OnPropertyChanged(nameof(LatencyBadgePerformanceCounterText));
             OnPropertyChanged(nameof(LatencyBadgePerformanceCounterToolTip));
         }
+
+        /// <summary>Background for the NiteMetrics read-cost pill.</summary>
+        public Brush LatencyBadgeNiteMetricsBrush => GetMonitoringProviderLatencyBrush("NiteMetrics", Settings);
+
+        /// <summary>Short label for the NiteMetrics read-cost pill.</summary>
+        public string LatencyBadgeNiteMetricsText => GetMonitoringProviderLatencyLabel("NiteMetrics", Settings);
+
+        /// <summary>Explains typical read cost for NiteMetrics.</summary>
+        public string LatencyBadgeNiteMetricsToolTip => MonitoringProviderReadLatencyHints.GetToolTip("NiteMetrics", Settings);
 
         /// <summary>Background for the LibreHardware read-cost pill (green / orange / red).</summary>
         public Brush LatencyBadgeLibreHardwareBrush => GetMonitoringProviderLatencyBrush("LibreHardware", Settings);

@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added native zero-copy Shared Memory provider (`NiteMetricsSharedMemory_v1`) for [NiteMetrics](https://github.com/NiteForge/NiteMetrics) supplying anti-cheat-safe ETW FPS (including **1% Low** and **0.1% Low**), CPU/GPU usage, temperature, power, and RAM usage.
   - Added **NiteMetrics** as top priority in `MonitoringConfiguration` and integrated it into the **Log** settings tab with capability badges and English/German localization.
 
+### Changed
+- **Hardware Monitoring Providers UI & Defaults (`GameActivitySettingsView.xaml`, `GameActivitySettings.cs`)**:
+  - Grouped and sorted all 10 hardware monitoring providers into **External Monitoring Apps** (`NiteMetrics`, `MSI Afterburner`, `AIDA64`, `HWiNFO Shared Memory`, `HWiNFO Gadget`, `LibreHardwareMonitor`, `RivaTuner`) and **Driver-Native & Built-in Windows** (`NVIDIA NVML`, `Windows Performance Counters`, `WMI`) ordered from fastest/most complete to slowest.
+  - Disabled all monitoring providers by default (`UseWMI = false`, `UsePerformanceCounter = false`) so no provider is pre-selected without explicit user choice.
+  - Fixed high-contrast visibility for unchecked checkboxes, provider hyperlinks, and right-side status labels (`External app`, `Driver Native`, `Built-in`) on dark Playnite themes.
+- **Legacy Code Cleanup**:
+  - Removed unused `MonitoringMode` setting property and dead `SampleCount`/`SampleIntervalMs` constants in `PerformanceCounterProvider`.
+  - Wired `MaxFailuresBeforeFallback` and `MetricsCacheDurationMs` settings into `GameActivityMonitoring` instead of hardcoded constants, and updated legacy `Lacro59` help link and validation text.
+
 ---
 
 ## [1.1.0] - 2026-12-19

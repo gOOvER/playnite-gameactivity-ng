@@ -120,6 +120,8 @@ Klicken Sie für weitere Informationen.</sys:String>
     <sys:String x:Key="LOCGameActivityTimeInterval">Prüfintervall</sys:String>
     <sys:String x:Key="LOCGameActivityTimeLabel">Minute(n)</sys:String>
     <sys:String x:Key="LOCGameActivityHardwareMonitoringProvidersSection">Hardware-Monitoring-Provider</sys:String>
+    <sys:String x:Key="LOCGameActivityProvidersExternalSection">Externe Monitoring-Apps</sys:String>
+    <sys:String x:Key="LOCGameActivityProvidersBuiltInSection">Treiber-Nativ &amp; Windows-Integriert</sys:String>
     <sys:String x:Key="LOCGameActivityHardwareProvidersLatencyIntro" xml:space="preserve">Farbige Markierung: typischer relativer Aufwand pro Abfrage
 Rot = langsamer
 Orange = mittel

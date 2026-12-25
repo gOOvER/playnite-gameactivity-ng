@@ -1,13 +1,8 @@
 using GameActivity.Services.HardwareMonitoring.Core;
 using GameActivity.Services.HardwareMonitoring.Models;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 
 // ============================================================================
 // PerformanceCounterProvider.cs - Provider Windows Performance Counters
@@ -18,22 +13,12 @@ namespace GameActivity.Services.HardwareMonitoring.Providers
 	/// Provides hardware monitoring metrics using Windows Performance Counters API.
 	/// </summary>
 	/// <remarks>
-	/// This provider utilizes the Windows Performance Counter infrastructure to gather CPU and RAM usage statistics.
-	/// It samples metrics synchronously to provide accurate measurements. Does not require administrator 
+	/// This provider utilizes the Windows Performance Counter infrastructure to gather CPU usage
+	/// and GlobalMemoryStatusEx for RAM usage without blocking. Does not require administrator
 	/// rights or external applications.
 	/// </remarks>
 	public class PerformanceCounterProvider : BaseHardwareProvider
 	{
-		/// <summary>
-		/// Number of samples collected for each metric calculation.
-		/// </summary>
-		private const int SampleCount = 3;
-
-		/// <summary>
-		/// Interval in milliseconds between consecutive samples.
-		/// </summary>
-		private const int SampleIntervalMs = 100;
-
 		/// <summary>
 		/// Performance counter for measuring CPU usage percentage.
 		/// </summary>

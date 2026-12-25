@@ -24,6 +24,72 @@
 
         <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource CompactCheckBox}">
             <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="CheckBorder"
+                                Background="Transparent"
+                                BorderThickness="1"
+                                BorderBrush="Transparent"
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}">
+                            <StackPanel Orientation="Horizontal">
+                                <Grid Width="18" Height="18" VerticalAlignment="Center">
+                                    <Border x:Name="Box"
+                                            BorderBrush="#94A3B8"
+                                            BorderThickness="1.6"
+                                            Background="#26000000"
+                                            CornerRadius="3" />
+                                    <Path x:Name="CheckMark"
+                                          Data="M3,9 L7,13 L15,4"
+                                          Stroke="{DynamicResource GlyphBrush}"
+                                          StrokeThickness="2.2"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          Visibility="Collapsed" />
+                                </Grid>
+                                <ContentPresenter Margin="10,0,0,0"
+                                                  VerticalAlignment="Center"
+                                                  RecognizesAccessKey="True" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CheckBorder" Property="Background" Value="{DynamicResource HoverBrush}" />
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource GlyphBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource GlyphBrush}" />
+                                <Setter TargetName="Box" Property="Background" Value="#26FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ProviderHyperlinkStyle" TargetType="{x:Type Hyperlink}">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="TextDecorations" Value="None" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource GlyphBrush}" />
+                    <Setter Property="TextDecorations" Value="Underline" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ProviderSubHeaderStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Opacity" Value="0.72" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="2,10,0,6" />
         </Style>
 
         <Style TargetType="{x:Type Expander}" BasedOn="{StaticResource {x:Type Expander}}">
@@ -516,15 +582,19 @@
 
                         <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto">
                             <StackPanel DockPanel.Dock="Top">
-                                <!-- NiteMetrics Provider -->
+                                <!-- Subsection: External Monitoring Apps -->
+                                <TextBlock Text="{DynamicResource LOCGameActivityProvidersExternalSection}" Style="{StaticResource ProviderSubHeaderStyle}" Margin="2,2,0,6" />
+
+                                <!-- 1. NiteMetrics Provider -->
                                 <Border Style="{DynamicResource CardBorder}">
                                     <Expander AttachedProperties:ExpanderAttachedProperties.HideExpanderArrow="True">
                                         <Expander.Header>
                                             <DockPanel>
                                                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
-                                                    <Border Background="#27ae60" CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                            ToolTip="{DynamicResource LOCGameActivityProviderLatencyTipNiteMetrics}">
-                                                        <TextBlock Text="{DynamicResource LOCGameActivityProviderLatencyFast}" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    <Border CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                            Background="{Binding LatencyBadgeNiteMetricsBrush}"
+                                                            ToolTip="{Binding LatencyBadgeNiteMetricsToolTip}">
+                                                        <TextBlock Text="{Binding LatencyBadgeNiteMetricsText}" Foreground="White" FontSize="10" FontWeight="Bold" />
                                                     </Border>
                                                     <Border Background="#27ae60" CornerRadius="3" Padding="5,2" Margin="3,0">
                                                         <TextBlock Text="FPS" Foreground="White" FontSize="10" FontWeight="Bold" />
@@ -547,7 +617,7 @@
                                                     <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
                                                         <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
                                                     </Border>
-                                                    <TextBlock Foreground="#3498db" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Foreground="#60A5FA" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="95">
                                                         <Run Text="ℹ " />
                                                         <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
                                                     </TextBlock>
@@ -559,7 +629,8 @@
                                                           CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                                           VerticalAlignment="Center" Margin="0,0,15,0">
                                                     <TextBlock FontWeight="Bold" FontSize="13">
-                                                        <Hyperlink NavigateUri="https://github.com/NiteForge/NiteMetrics"
+                                                        <Hyperlink Style="{StaticResource ProviderHyperlinkStyle}"
+                                                                   NavigateUri="https://github.com/NiteForge/NiteMetrics"
                                                                    Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
                                                                    CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
                                                             <Run Text="NiteMetrics" />
@@ -571,124 +642,7 @@
                                     </Expander>
                                 </Border>
 
-                                <!-- LibreHardwareMonitor Provider -->
-                                <Border Style="{DynamicResource CardBorder}">
-
-                                    <Expander>
-                                        <Expander.Header>
-                                            <DockPanel>
-                                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
-                                                    <Border CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                            Background="{Binding LatencyBadgeLibreHardwareBrush}"
-                                                            ToolTip="{Binding LatencyBadgeLibreHardwareToolTip}">
-                                                        <TextBlock Text="{Binding LatencyBadgeLibreHardwareText}" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#e74c3c" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="CPU" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#3498db" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="GPU" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#9b59b6" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="RAM" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#f39c12" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="TEMP" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-
-                                                    <TextBlock Foreground="#3498db" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
-                                                        <Run Text="ℹ " />
-                                                        <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
-                                                    </TextBlock>
-                                                </StackPanel>
-
-                                                <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Settings.UseLibreHardware}" 
-                                                          Name="cb_LibreHardware"
-                                                          Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}" 
-                                                          CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
-                                                          VerticalAlignment="Center" Margin="0,0,15,0">
-                                                    <TextBlock FontWeight="Bold" FontSize="13">
-                                                        <Hyperlink NavigateUri="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"
-                                                                   Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
-                                                                   CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
-                                                            <Run Text="LibreHardwareMonitor" />
-                                                        </Hyperlink>
-                                                    </TextBlock>
-                                                </CheckBox>
-                                            </DockPanel>
-                                        </Expander.Header>
-
-                                        <Expander.Content>
-                                            <Grid Margin="60,10,10,10" 
-                                                  IsEnabled="{Binding ElementName=cb_LibreHardware, Path=IsChecked}">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="20" />
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="20" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-
-                                                <CheckBox IsChecked="{Binding Settings.WithRemoteServerWeb}" Grid.Column="0" VerticalAlignment="Center"
-                                                          IsEnabled="{Binding ElementName=cb_LibreHardware, Path=IsChecked}"
-                                                          Content="{DynamicResource LOCGameActivityRemoteWebServer}"/>
-
-                                                <StackPanel Orientation="Horizontal" Grid.Column="2" HorizontalAlignment="Center">
-                                                    <Label Content="IP" Margin="0,0,10,0" />
-                                                    <TextBox Width="180" 
-                                                             Text="{Binding Settings.IpRemoteServerWeb, FallbackValue='192.168.10.20'}" />
-                                                </StackPanel>
-
-                                                <Button Content="&#xefca;" FontFamily="{DynamicResource FontIcoFont}"
-                                                        Grid.Column="4" HorizontalAlignment="Right"
-                                                        Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
-                                                        CommandParameter="https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-LibreHardwareMonitor-Remote-Web-Server" />
-                                            </Grid>
-                                        </Expander.Content>
-                                    </Expander>
-                                </Border>
-
-                                <!-- RivaTuner Provider -->
-                                <Border Style="{DynamicResource CardBorder}">
-                                    <Expander AttachedProperties:ExpanderAttachedProperties.HideExpanderArrow="True">
-                                        <Expander.Header>
-                                            <DockPanel>
-                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <Border CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                            Background="{Binding LatencyBadgeRivaTunerBrush}"
-                                                            ToolTip="{Binding LatencyBadgeRivaTunerToolTip}">
-                                                        <TextBlock Text="{Binding LatencyBadgeRivaTunerText}" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#27ae60" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="FPS" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <TextBlock Foreground="#3498db" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
-                                                        <Run Text="ℹ " />
-                                                        <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
-                                                    </TextBlock>
-                                                </StackPanel>
-
-                                                <CheckBox DockPanel.Dock="Left" Name="cbUseRivaTuner" IsChecked="{Binding Settings.UseRivaTuner}" 
-                                                          Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}" 
-                                                          CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
-                                                          VerticalAlignment="Center" Margin="0,0,15,0">
-                                                    <TextBlock FontWeight="Bold" FontSize="13">
-                                                        <Hyperlink NavigateUri="https://www.guru3d.com/files-details/rtss-rivatuner-statistics-server-download.html"
-                                                                   Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
-                                                                   CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
-                                                            <Run Text="RivaTuner Statistics Server" />
-                                                        </Hyperlink>
-                                                    </TextBlock>
-                                                </CheckBox>
-                                            </DockPanel>
-                                        </Expander.Header>
-                                    </Expander>
-                                </Border>
-
-                                <!-- MsiAfterburner Provider -->
+                                <!-- 2. MsiAfterburner Provider -->
                                 <Border Style="{DynamicResource CardBorder}">
                                     <Expander>
                                         <Expander.Header>
@@ -720,7 +674,7 @@
                                                     <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
                                                         <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
                                                     </Border>
-                                                    <TextBlock Foreground="#3498db" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Foreground="#60A5FA" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="95">
                                                         <Run Text="ℹ " />
                                                         <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
                                                     </TextBlock>
@@ -731,7 +685,8 @@
                                                           CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                                           VerticalAlignment="Center" Margin="0,0,15,0">
                                                     <TextBlock FontWeight="Bold" FontSize="13">
-                                                        <Hyperlink NavigateUri="https://www.msi.com/Landing/afterburner/graphics-cards"
+                                                        <Hyperlink Style="{StaticResource ProviderHyperlinkStyle}"
+                                                                   NavigateUri="https://www.msi.com/Landing/afterburner/graphics-cards"
                                                                    Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
                                                                    CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
                                                             <Run Text="MSI Afterburner" />
@@ -827,44 +782,7 @@
                                     </Expander>
                                 </Border>
 
-                                <!-- NVIDIA NVML (Driver Native) -->
-                                <Border Style="{DynamicResource CardBorder}">
-                                    <Expander AttachedProperties:ExpanderAttachedProperties.HideExpanderArrow="True">
-                                        <Expander.Header>
-                                            <DockPanel>
-                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <Border CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                            Background="{Binding LatencyBadgeNvidiaNvmlBrush}"
-                                                            ToolTip="{Binding LatencyBadgeNvidiaNvmlToolTip}">
-                                                        <TextBlock Text="{Binding LatencyBadgeNvidiaNvmlText}" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#3498db" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="GPU" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#f39c12" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="TEMP" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <TextBlock Foreground="#27ae60" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
-                                                        <Run Text="✓ " />
-                                                        <Run Text="{DynamicResource LOCGameActivityNativeDriver}" />
-                                                    </TextBlock>
-                                                </StackPanel>
-
-                                                <CheckBox DockPanel.Dock="Left" Name="cbUseNvidiaNvml" IsChecked="{Binding Settings.UseNvidiaNvml}"
-                                                          Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}"
-                                                          CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
-                                                          VerticalAlignment="Center" Margin="0,0,15,0">
-                                                    <TextBlock FontWeight="Bold" FontSize="13" Text="NVIDIA NVML (Driver)" />
-                                                </CheckBox>
-                                            </DockPanel>
-                                        </Expander.Header>
-                                    </Expander>
-                                </Border>
-
-                                <!-- AIDA64 Shared Memory -->
+                                <!-- 3. AIDA64 Shared Memory -->
                                 <Border Style="{DynamicResource CardBorder}">
                                     <Expander AttachedProperties:ExpanderAttachedProperties.HideExpanderArrow="True">
                                         <Expander.Header>
@@ -893,7 +811,7 @@
                                                     <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
                                                         <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
                                                     </Border>
-                                                    <TextBlock Foreground="#3498db" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Foreground="#60A5FA" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="95">
                                                         <Run Text="ℹ " />
                                                         <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
                                                     </TextBlock>
@@ -904,7 +822,8 @@
                                                           CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                                           VerticalAlignment="Center" Margin="0,0,15,0">
                                                     <TextBlock FontWeight="Bold" FontSize="13">
-                                                        <Hyperlink NavigateUri="https://www.aida64.com/"
+                                                        <Hyperlink Style="{StaticResource ProviderHyperlinkStyle}"
+                                                                   NavigateUri="https://www.aida64.com/"
                                                                    Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
                                                                    CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
                                                             <Run Text="AIDA64 (Shared Memory)" />
@@ -916,7 +835,7 @@
                                     </Expander>
                                 </Border>
 
-                                <!-- HWiNFO Shared Memory -->
+                                <!-- 4. HWiNFO Shared Memory -->
                                 <Border Style="{DynamicResource CardBorder}">
                                     <Expander>
                                         <Expander.Header>
@@ -948,7 +867,7 @@
                                                     <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
                                                         <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
                                                     </Border>
-                                                    <TextBlock Foreground="#3498db" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Foreground="#60A5FA" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="95">
                                                         <Run Text="ℹ " />
                                                         <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
                                                     </TextBlock>
@@ -960,7 +879,8 @@
                                                           CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                                           VerticalAlignment="Center" Margin="0,0,15,0">
                                                     <TextBlock FontWeight="Bold" FontSize="13">
-                                                        <Hyperlink NavigateUri="https://www.hwinfo.com"
+                                                        <Hyperlink Style="{StaticResource ProviderHyperlinkStyle}"
+                                                                   NavigateUri="https://www.hwinfo.com"
                                                                    Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
                                                                    CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
                                                             <Run Text="HWiNFO (Shared Memory)" />
@@ -1139,7 +1059,7 @@
                                     </Expander>
                                 </Border>
 
-                                <!-- HWiNFO Gadget -->
+                                <!-- 5. HWiNFO Gadget -->
                                 <Border Style="{DynamicResource CardBorder}">
                                     <Expander>
                                         <Expander.Header>
@@ -1171,7 +1091,7 @@
                                                     <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
                                                         <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
                                                     </Border>
-                                                    <TextBlock Foreground="#3498db" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Foreground="#60A5FA" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="95">
                                                         <Run Text="ℹ " />
                                                         <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
                                                     </TextBlock>
@@ -1183,7 +1103,8 @@
                                                           CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                                           VerticalAlignment="Center" Margin="0,0,15,0">
                                                     <TextBlock FontWeight="Bold" FontSize="13">
-                                                        <Hyperlink NavigateUri="https://www.hwinfo.com"
+                                                        <Hyperlink Style="{StaticResource ProviderHyperlinkStyle}"
+                                                                   NavigateUri="https://www.hwinfo.com"
                                                                    Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
                                                                    CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
                                                             <Run Text="HWiNFO (Gadget)" />
@@ -1369,8 +1290,201 @@
                                     </Expander>
                                 </Border>
 
-                                <!-- WMI Provider -->
+                                <!-- 6. LibreHardwareMonitor Provider -->
                                 <Border Style="{DynamicResource CardBorder}">
+                                    <Expander>
+                                        <Expander.Header>
+                                            <DockPanel>
+                                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                                    <Border CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                            Background="{Binding LatencyBadgeLibreHardwareBrush}"
+                                                            ToolTip="{Binding LatencyBadgeLibreHardwareToolTip}">
+                                                        <TextBlock Text="{Binding LatencyBadgeLibreHardwareText}" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#e74c3c" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="CPU" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#3498db" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="GPU" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#9b59b6" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="RAM" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#f39c12" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="TEMP" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <TextBlock Foreground="#60A5FA" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="95">
+                                                        <Run Text="ℹ " />
+                                                        <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
+                                                    </TextBlock>
+                                                </StackPanel>
+
+                                                <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Settings.UseLibreHardware}" 
+                                                          Name="cb_LibreHardware"
+                                                          Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}" 
+                                                          CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                                          VerticalAlignment="Center" Margin="0,0,15,0">
+                                                    <TextBlock FontWeight="Bold" FontSize="13">
+                                                        <Hyperlink Style="{StaticResource ProviderHyperlinkStyle}"
+                                                                   NavigateUri="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"
+                                                                   Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
+                                                                   CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
+                                                            <Run Text="LibreHardwareMonitor" />
+                                                        </Hyperlink>
+                                                    </TextBlock>
+                                                </CheckBox>
+                                            </DockPanel>
+                                        </Expander.Header>
+
+                                        <Expander.Content>
+                                            <Grid Margin="60,10,10,10" 
+                                                  IsEnabled="{Binding ElementName=cb_LibreHardware, Path=IsChecked}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="20" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="20" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <CheckBox IsChecked="{Binding Settings.WithRemoteServerWeb}" Grid.Column="0" VerticalAlignment="Center"
+                                                          IsEnabled="{Binding ElementName=cb_LibreHardware, Path=IsChecked}"
+                                                          Content="{DynamicResource LOCGameActivityRemoteWebServer}"/>
+
+                                                <StackPanel Orientation="Horizontal" Grid.Column="2" HorizontalAlignment="Center">
+                                                    <Label Content="IP" Margin="0,0,10,0" />
+                                                    <TextBox Width="180" 
+                                                             Text="{Binding Settings.IpRemoteServerWeb, FallbackValue='192.168.10.20'}" />
+                                                </StackPanel>
+
+                                                <Button Content="&#xefca;" FontFamily="{DynamicResource FontIcoFont}"
+                                                        Grid.Column="4" HorizontalAlignment="Right"
+                                                        Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
+                                                        CommandParameter="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor" />
+                                            </Grid>
+                                        </Expander.Content>
+                                    </Expander>
+                                </Border>
+
+                                <!-- 7. RivaTuner Provider -->
+                                <Border Style="{DynamicResource CardBorder}">
+                                    <Expander AttachedProperties:ExpanderAttachedProperties.HideExpanderArrow="True">
+                                        <Expander.Header>
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                            Background="{Binding LatencyBadgeRivaTunerBrush}"
+                                                            ToolTip="{Binding LatencyBadgeRivaTunerToolTip}">
+                                                        <TextBlock Text="{Binding LatencyBadgeRivaTunerText}" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#27ae60" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="FPS" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <TextBlock Foreground="#60A5FA" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="95">
+                                                        <Run Text="ℹ " />
+                                                        <Run Text="{DynamicResource LOCGameActivityExternalApp}" />
+                                                    </TextBlock>
+                                                </StackPanel>
+
+                                                <CheckBox DockPanel.Dock="Left" Name="cbUseRivaTuner" IsChecked="{Binding Settings.UseRivaTuner}" 
+                                                          Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}" 
+                                                          CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                                          VerticalAlignment="Center" Margin="0,0,15,0">
+                                                    <TextBlock FontWeight="Bold" FontSize="13">
+                                                        <Hyperlink Style="{StaticResource ProviderHyperlinkStyle}"
+                                                                   NavigateUri="https://www.guru3d.com/files-details/rtss-rivatuner-statistics-server-download.html"
+                                                                   Command="{x:Static pcmd2:GlobalCommands.NavigateUrlCommand}"
+                                                                   CommandParameter="{Binding NavigateUri, RelativeSource={RelativeSource Self}}">
+                                                            <Run Text="RivaTuner Statistics Server" />
+                                                        </Hyperlink>
+                                                    </TextBlock>
+                                                </CheckBox>
+                                            </DockPanel>
+                                        </Expander.Header>
+                                    </Expander>
+                                </Border>
+
+                                <!-- Subsection: Driver-Native & Built-in Windows Providers -->
+                                <TextBlock Text="{DynamicResource LOCGameActivityProvidersBuiltInSection}" Style="{StaticResource ProviderSubHeaderStyle}" />
+
+                                <!-- 8. NVIDIA NVML (Driver Native) -->
+                                <Border Style="{DynamicResource CardBorder}">
+                                    <Expander AttachedProperties:ExpanderAttachedProperties.HideExpanderArrow="True">
+                                        <Expander.Header>
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                            Background="{Binding LatencyBadgeNvidiaNvmlBrush}"
+                                                            ToolTip="{Binding LatencyBadgeNvidiaNvmlToolTip}">
+                                                        <TextBlock Text="{Binding LatencyBadgeNvidiaNvmlText}" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#3498db" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="GPU" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#f39c12" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="TEMP" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#e67e22" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="PWR" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <TextBlock Foreground="#4ADE80" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="95">
+                                                        <Run Text="✓ " />
+                                                        <Run Text="{DynamicResource LOCGameActivityNativeDriver}" />
+                                                    </TextBlock>
+                                                </StackPanel>
+
+                                                <CheckBox DockPanel.Dock="Left" Name="cbUseNvidiaNvml" IsChecked="{Binding Settings.UseNvidiaNvml}"
+                                                          Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}"
+                                                          CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                                          VerticalAlignment="Center" Margin="0,0,15,0">
+                                                    <TextBlock FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextBrush}" Text="NVIDIA NVML (Driver)" />
+                                                </CheckBox>
+                                            </DockPanel>
+                                        </Expander.Header>
+                                    </Expander>
+                                </Border>
+
+                                <!-- 9. Performance Counter Provider -->
+                                <Border Style="{DynamicResource CardBorder}">
+                                    <Expander AttachedProperties:ExpanderAttachedProperties.HideExpanderArrow="True">
+                                        <Expander.Header>
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                            Background="{Binding LatencyBadgePerformanceCounterBrush}"
+                                                            ToolTip="{Binding LatencyBadgePerformanceCounterToolTip}">
+                                                        <TextBlock Text="{Binding LatencyBadgePerformanceCounterText}" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#e74c3c" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="CPU" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <Border Background="#9b59b6" CornerRadius="3" Padding="5,2" Margin="3,0">
+                                                        <TextBlock Text="RAM" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                    </Border>
+                                                    <TextBlock Foreground="#4ADE80" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="95">
+                                                        <Run Text="✓ " />
+                                                        <Run Text="{DynamicResource LOCGameActivityBuiltIn}" />
+                                                    </TextBlock>
+                                                </StackPanel>
+
+                                                <CheckBox DockPanel.Dock="Left" Name="cbUsePerformanceCounter" IsChecked="{Binding Settings.UsePerformanceCounter}" 
+                                                          Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}" 
+                                                          CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                                                          VerticalAlignment="Center" Margin="0,0,15,0">
+                                                    <TextBlock FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextBrush}">
+                                                        <Run Text="Windows Performance Counters" />
+                                                    </TextBlock>
+                                                </CheckBox>
+                                            </DockPanel>
+                                        </Expander.Header>
+                                    </Expander>
+                                </Border>
+
+                                <!-- 10. WMI Provider -->
+                                <Border Style="{DynamicResource CardBorder}" Margin="0">
                                     <Expander AttachedProperties:ExpanderAttachedProperties.HideExpanderArrow="True">
                                         <Expander.Header>
                                             <DockPanel>
@@ -1389,7 +1503,7 @@
                                                     <Border Background="#9b59b6" CornerRadius="3" Padding="5,2" Margin="3,0">
                                                         <TextBlock Text="RAM" Foreground="White" FontSize="10" FontWeight="Bold" />
                                                     </Border>
-                                                    <TextBlock Foreground="Green" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Foreground="#4ADE80" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="95">
                                                         <Run Text="✓ " />
                                                         <Run Text="{DynamicResource LOCGameActivityBuiltIn}" />
                                                     </TextBlock>
@@ -1399,44 +1513,8 @@
                                                           Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}" 
                                                           CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
                                                           VerticalAlignment="Center" Margin="0,0,15,0">
-                                                    <TextBlock FontWeight="Bold" FontSize="13">
+                                                    <TextBlock FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextBrush}">
                                                         <Run Text="Windows Management Instrumentation (WMI)" />
-                                                    </TextBlock>
-                                                </CheckBox>
-                                            </DockPanel>
-                                        </Expander.Header>
-                                    </Expander>
-                                </Border>
-
-                                <!-- Performance Counter Provider -->
-                                <Border Style="{DynamicResource CardBorder}" Margin="0">
-                                    <Expander AttachedProperties:ExpanderAttachedProperties.HideExpanderArrow="True">
-                                        <Expander.Header>
-                                            <DockPanel>
-                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <Border CornerRadius="10" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                            Background="{Binding LatencyBadgePerformanceCounterBrush}"
-                                                            ToolTip="{Binding LatencyBadgePerformanceCounterToolTip}">
-                                                        <TextBlock Text="{Binding LatencyBadgePerformanceCounterText}" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#e74c3c" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="CPU" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <Border Background="#9b59b6" CornerRadius="3" Padding="5,2" Margin="3,0">
-                                                        <TextBlock Text="RAM" Foreground="White" FontSize="10" FontWeight="Bold" />
-                                                    </Border>
-                                                    <TextBlock Foreground="Green" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
-                                                        <Run Text="✓ " />
-                                                        <Run Text="{DynamicResource LOCGameActivityBuiltIn}" />
-                                                    </TextBlock>
-                                                </StackPanel>
-
-                                                <CheckBox DockPanel.Dock="Left" Name="cbUsePerformanceCounter" IsChecked="{Binding Settings.UsePerformanceCounter}" 
-                                                          Command="{x:Static commands:CommandsPlugin.CmdRestartRequired}" 
-                                                          CommandParameter="{Binding RelativeSource={RelativeSource Self}}"
-                                                          VerticalAlignment="Center" Margin="0,0,15,0">
-                                                    <TextBlock FontWeight="Bold" FontSize="13">
-                                                        <Run Text="Windows Performance Counters" />
                                                     </TextBlock>
                                                 </CheckBox>
                                             </DockPanel>

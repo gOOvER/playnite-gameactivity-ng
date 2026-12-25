@@ -62,8 +62,8 @@ namespace GameActivity.Services
                 {
                     var config = new MonitoringConfiguration
                     {
-                        MaxFailuresBeforeFallback = 5,
-                        CacheDurationMs = 500,
+                        MaxFailuresBeforeFallback = Math.Max(1, PluginDatabase.PluginSettings.MaxFailuresBeforeFallback),
+                        CacheDurationMs = Math.Max(100, PluginDatabase.PluginSettings.MetricsCacheDurationMs),
                         EnableAutoFallback = true,
                     };
 
